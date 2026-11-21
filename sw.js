@@ -2,11 +2,11 @@
 // - Fichiers de l'appli : réseau d'abord, copie locale si le réseau manque.
 // - Polices Google : copie locale d'abord.
 // Penser à ajouter ici tout nouveau fichier js et à changer le nom du cache.
-const CACHE = 'cookbook-20261121-1';
+const CACHE = 'cookbook-20261121-2';
 const CORE = [
   './', './index.html', './manifest.json', './css/styles.css',
   './js/config.js', './js/i18n.js', './js/util.js', './js/demo.js', './js/data.js', './js/core.js',
-  './js/library.js', './js/recipe.js', './js/cook.js', './js/shopping.js', './js/add.js', './js/boot.js',
+  './js/library.js', './js/recipe.js', './js/cook.js', './js/shopping.js', './js/add.js', './js/igexport.js', './js/import.js', './js/boot.js',
   './icon-192.png', './icon-32.png',
 ];
 const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

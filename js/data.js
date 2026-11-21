@@ -32,6 +32,8 @@ function demoBackend() {
   return {
     start(emit) { emitCb = emit; Data.user = { uid: 'demo', email: '' }; push(); },
     putRecipe(r) { store.recipes[r.id] = r; save(); push(); },
+    // Import : une seule écriture pour toutes les fiches
+    putRecipes(list) { list.forEach(r => { store.recipes[r.id] = r; }); save(); push(); },
     delRecipe(id) { delete store.recipes[id]; save(); push(); },
     putShopping(items) { store.shopping = items; save(); push(); },
     // Changement de langue ou bouton « Remettre la démo à zéro »

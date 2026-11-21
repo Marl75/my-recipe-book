@@ -1,5 +1,5 @@
 // ===== AJOUTER : une vidéo (lien + légende) =====
-// L'import de l'export Instagram arrive à l'étape 2, les captures lues par Claude à l'étape 5.
+// L'import de l'export Instagram est dans import.js ; les captures lues par Claude arrivent à l'étape 5.
 
 const addDraft = { url: '', title: '', caption: '' };
 
@@ -11,7 +11,7 @@ function renderAdd() {
   </header>
   <h1 class="big">${esc(t('addTitle')).replace('\n', '<br>')}</h1>
   <div class="pad">
-    <button class="big-opt main" disabled><span class="ic">${icon('upload')}</span><span><b>${t('optExport')}</b><small>${t('optExportSub')}</small></span></button>
+    <button class="big-opt main" onclick="go('import')"><span class="ic">${icon('upload')}</span><span><b>${t('optExport')}</b><small>${t('optExportSub')}</small></span></button>
     <button class="big-opt" disabled><span class="ic">${icon('image')}</span><span><b>${t('optShots')}</b><small>${t('optShotsSub')}</small></span></button>
 
     <h2 class="h2">${t('optLink')}</h2>

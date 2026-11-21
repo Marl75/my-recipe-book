@@ -181,6 +181,49 @@
     ok(!Data.shopping.some(it => it.parts.some(p => p.recipeId === 'DmGnocchi04')), 'ingrédients d’une fiche supprimée restés dans les courses');
   });
 
+  await step('Import de l’export Instagram', async () => {
+    // Faux export, avec l'encodage cassé des vrais (UTF-8 relu comme du Latin-1)
+    const broken = s => unescape(encodeURIComponent(s));
+    const post = (url, caption, user) => ({ title: '', dict: [
+      ...(url ? [{ label: 'URL', value: url, href: url }] : []),
+      { label: 'Caption', value: broken(caption) }, { label: 'Title', value: '' },
+      { dict: [{ dict: [{ label: 'Name', value: '#dessert' }], title: '' }], title: 'Hashtags' },
+      { dict: [{ dict: [{ label: 'URL', value: '' }, { label: 'Name', value: '' }, { label: 'Username', value: user }], title: '' }], title: 'Owner' },
+      { dict: [], title: 'Brand partner' }] });
+    const coll = (name, ts, posts) => ({ timestamp: ts, media: [], label_values: [{ label: 'Name', value: broken(name) },
+      { label: 'Type', value: 'Default' }, { label: 'Update time', timestamp_value: ts }, { dict: posts }] });
+    const json = JSON.stringify([
+      coll('Sport', 1780000000, [post('https://www.instagram.com/reel/SportZZ999/', 'Gainage', 'coach.test')]),
+      coll('Idées repas', 1785000000, [
+        post('https://www.instagram.com/reel/FakeSmoke01/', 'Crème brûlée 🍮 en 10 min\n4 jaunes, 50 g de sucre', 'sucre.test'),
+        post('https://www.instagram.com/reel/DmCurry06vv/', 'Déjà dans la démo', 'wok.test'),
+        post('', 'Publication sans lien', 'x.test')]),
+    ]);
+    const file = new File([json], 'saved_collections.json', { type: 'application/json' });
+    await nav('add');
+    ok($('.big-opt.main') && !$('.big-opt.main').disabled, 'option « export » désactivée');
+    $('.big-opt.main').click(); await wait();
+    ok(route().name === 'import' && $('.drop'), 'écran d’import');
+    await onImportFile(new File(['pas du json'], 'saved_collections.json')); await wait();
+    ok(importState.status === 'error' && $('.notice.warn'), 'erreur de fichier non affichée');
+    await onImportFile(file); await wait();
+    ok(importState.status === 'ready' && $$('.radio').length === 2, 'collections listées');
+    ok($('.radio.on') && $('.radio.on').textContent.includes('Idées repas'), 'la collection de recettes devrait être proposée');
+    // Publications, déjà présentes, sans lien, nouvelles
+    const sum = $$('.sum b').map(b => b.textContent).join();
+    ok(sum === '3,1,1,1', 'résumé : ' + sum);
+    runImport(); await wait();
+    const r = recipeById('FakeSmoke01');
+    ok(r && r.status === 'todo' && r.title === 'Crème brûlée en 10 min' && r.caption.startsWith('Crème brûlée 🍮'), 'fiche importée : ' + (r && r.title));
+    ok(r.owner.username === 'sucre.test' && r.hashtags.join() === 'dessert' && r.source === 'export', 'compte et hashtags');
+    ok($('.done-box') && $('.done-box').textContent.includes('1 fiche créée') && $('.nolink'), 'résultat de l’import');
+    resetImport(); await onImportFile(file); await wait(); // relancer avec le même export
+    ok($('.btn.full').disabled && $('.sum .tot b').textContent === '0', 'un second import ne devrait rien créer');
+    showImported(); await wait();
+    ok(UI.quick.has('todo') && tiles().some(x => x.textContent.includes('Crème brûlée')), 'fiches à compléter après l’import');
+    resetUI(); resetImport(); deleteRecipe('FakeSmoke01'); await nav('');
+  });
+
   await step('Anglais', async () => {
     setLanguage('en'); await nav('');
     ok($('h1.big').textContent.startsWith('What’s for') && recipeById('DmLentil01a').title === 'Red lentil dahl with coconut milk', 'textes et recettes en anglais');

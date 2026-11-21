@@ -21,6 +21,7 @@ function route() {
   if (name === 'cook' && id) return { name: 'cook', id: decodeURIComponent(id) };
   if (name === 'shopping') return { name: 'shopping' };
   if (name === 'add') return { name: 'add' };
+  if (name === 'import') return { name: 'import' };
   return { name: 'library' };
 }
 function go(path) {
@@ -46,13 +47,14 @@ function render() {
   else if (r.name === 'cook') html = recipeRecipeOrMissing(r.id, renderCook);
   else if (r.name === 'shopping') html = renderShopping();
   else if (r.name === 'add') html = renderAdd();
+  else if (r.name === 'import') html = renderImport();
   else html = renderLibrary();
   view.innerHTML = html;
   view.dataset.screen = r.name;
   document.body.dataset.screen = r.name;
-  const tabbed = ['library', 'shopping', 'add'].includes(r.name);
+  const tabbed = ['library', 'shopping', 'add', 'import'].includes(r.name);
   $('#nav').classList.toggle('hidden', !tabbed);
-  $$('#nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === r.name));
+  $$('#nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === r.name || (b.dataset.tab === 'add' && r.name === 'import')));
   if (r.name !== lastRouteName) { window.scrollTo(0, 0); lastRouteName = r.name; }
   if (r.name === 'cook') afterCookRender();
   if (r.name === 'library') afterLibraryRender();
@@ -89,7 +91,9 @@ function visual(r, { big = false } = {}) {
     const [c, d, e] = p.slice(4).split(',');
     return `<div class="ph art" style="--c:${esc(c)};--d:${esc(d)};--e:${esc(e)}"></div>`;
   }
-  const course = COURSES.includes(r.tags?.course) ? r.tags.course : 'none';
+  // Pas encore de type de plat (fiche importée) : une couleur stable tirée de l'identifiant
+  let h = 0; for (const ch of String(r.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const course = COURSES.includes(r.tags?.course) ? r.tags.course : COURSES[h % COURSES.length];
   return `<div class="ph typo c-${course}"><span class="typo-t">${esc(r.title || t('untitled'))}</span>${big ? '' : `<span class="typo-c">${esc(r.tags?.course ? t('c_' + r.tags.course) : '')}</span>`}</div>`;
 }
 const hasImage = r => !!r.photo;
