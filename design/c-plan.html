@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C · Plan de travail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/frame.css">
+<style>
+/* ===== Direction C — Plan de travail : outil calme et fonctionnel, de la famille de Routine ===== */
+.app {
+  --bg: #F7F5F0; --surface: #FFFFFF; --surface-2: #EEEBE4; --text: #1C1D1A; --text-dim: #63655E; --text-faint: #8E9088;
+  --hair: rgba(28,29,26,.08); --accent: #9A6400; --accent-ink: #FFFFFF; --accent-soft: rgba(154,100,0,.10);
+  --ok: #3E7B55; --warn: #B4610E; --warn-soft: rgba(180,97,14,.10);
+  --serif: 'DM Serif Display', Georgia, serif; --sans: 'DM Sans', -apple-system, system-ui, sans-serif;
+  background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.45;
+}
+.app[data-theme="dark"] {
+  --bg: #111310; --surface: #191B18; --surface-2: #252823; --text: #ECEAE4; --text-dim: #A3A59D; --text-faint: #7C7F77;
+  --hair: rgba(236,234,228,.08); --accent: #F2B544; --accent-ink: #1A1404; --accent-soft: rgba(242,181,68,.12);
+  --ok: #8FCFA2; --warn: #F0A15A; --warn-soft: rgba(240,161,90,.12);
+}
+.app * { box-sizing: border-box; }
+:where(.app) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.i { width: 20px; height: 20px; flex-shrink: 0; }
+.pad { padding: 0 18px; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; margin: 0; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 52px 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.brand-name { font-family: var(--serif); font-size: 24px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--text-dim); }
+
+/* « Avec ce que j'ai » */
+.fridge { margin: 18px 18px 0; background: var(--surface); border-radius: 20px; padding: 16px; border: 1px solid var(--hair); }
+.fridge h2 { font-size: 26px; }
+.fridge p { margin: 4px 0 12px; color: var(--text-dim); font-size: 14px; }
+.tokens { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 48px; padding: 6px; border-radius: 14px; background: var(--bg); border: 1px solid var(--surface-2); }
+.tok { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px 0 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 14px; }
+.tok .i { width: 14px; height: 14px; }
+.tokens .ph { color: var(--text-faint); font-size: 14px; padding-left: 4px; }
+
+.filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 18px 0; scrollbar-width: none; }
+.f { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 12px; background: var(--surface-2); color: var(--text-dim); font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.f.on { background: var(--text); color: var(--bg); }
+
+.res-h { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 18px 8px; }
+.res-h b { font-weight: 600; }
+.res-h small { color: var(--text-faint); font-size: 13px; }
+.list { padding: 0 18px; display: grid; gap: 8px; }
+.rec { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px 12px 12px; border-radius: 18px; background: var(--surface); border: 1px solid var(--hair); }
+.picto { width: 48px; height: 48px; border-radius: 14px; background: var(--bg); border: 1px solid var(--surface-2); color: var(--text-dim); display: grid; place-items: center; flex-shrink: 0; }
+.rec .body { flex: 1; min-width: 0; }
+.rec .t { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.rec .m { color: var(--text-faint); font-size: 13px; margin-top: 2px; display: flex; gap: 10px; }
+.rec .m span { display: inline-flex; align-items: center; gap: 3px; }
+.rec .m .i { width: 13px; height: 13px; }
+.match { font-size: 12px; font-weight: 600; margin-top: 5px; }
+.match.full { color: var(--ok); }
+.match.miss { color: var(--text-dim); }
+.badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; align-self: flex-start; white-space: nowrap; }
+.badge.todo { background: var(--warn-soft); color: var(--warn); }
+.badge.tested { background: rgba(62,123,85,.12); color: var(--ok); }
+.app[data-theme="dark"] .badge.tested { background: rgba(143,207,162,.12); }
+
+.nav { position: sticky; bottom: 0; z-index: 5; margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); height: 76px; padding-bottom: 12px; background: var(--bg); border-top: 1px solid var(--hair); }
+.nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-faint); }
+.nav button::after { content: ''; width: 20px; height: 2px; border-radius: 1px; background: transparent; }
+.nav button.on { color: var(--text); }
+.nav button.on::after { background: var(--accent); }
+
+/* ===== Fiche ===== */
+.rhead { display: flex; gap: 14px; align-items: flex-start; padding: 8px 18px 0; }
+.rhead .shot { width: 86px; height: 112px; border-radius: 14px; background: #B7703A; position: relative; overflow: hidden; flex-shrink: 0; }
+.rhead .shot::after { content: ''; position: absolute; left: 12px; right: 12px; top: 30px; aspect-ratio: 1; border-radius: 50%; background: #F0C77A; box-shadow: 0 0 0 5px #F7F0E3; }
+.rhead h1 { font-size: 28px; }
+.rhead .by { color: var(--text-dim); font-size: 13px; margin-top: 6px; }
+.rhead a { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+.status { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 12px; background: var(--surface-2); margin: 16px 18px 0; }
+.status button { height: 38px; border-radius: 9px; font-weight: 600; font-size: 13px; color: var(--text-dim); }
+.status button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.card { background: var(--surface); border-radius: 20px; padding: 16px; margin: 12px 18px 0; border: 1px solid var(--hair); }
+.kv { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.kv div + div { border-left: 1px solid var(--hair); }
+.kv b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+.kv small { color: var(--text-faint); font-size: 11px; }
+.card h2 { font-size: 22px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.serv { display: inline-flex; align-items: center; gap: 2px; font-family: var(--sans); font-size: 14px; font-weight: 600; background: var(--bg); border-radius: 10px; padding: 2px; }
+.serv button { width: 30px; height: 30px; border-radius: 8px; color: var(--text-dim); font-size: 17px; }
+.irow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 0; text-align: left; border-bottom: 1px solid var(--hair); }
+.irow:last-of-type { border-bottom: 0; }
+.irow .n { flex: 1; }
+.irow .q { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.box { width: 26px; height: 26px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; color: transparent; flex-shrink: 0; }
+.box .i { width: 15px; height: 15px; }
+.done .box { background: var(--accent); color: var(--accent-ink); }
+.warnline { border-left: 2px solid var(--warn); padding: 6px 0 6px 12px; margin: 8px 0 2px; font-size: 13px; color: var(--text-dim); }
+.warnline b { color: var(--warn); }
+.tolist { width: 100%; height: 46px; margin-top: 10px; border-radius: 14px; border: 1px solid var(--surface-2); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.stp { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 8px 0; }
+.stp b { width: 24px; height: 24px; border-radius: 8px; background: var(--surface-2); font-size: 13px; display: grid; place-items: center; }
+.stp .tm { display: inline-flex; gap: 4px; align-items: center; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text-dim); }
+.tags span.ai { background: transparent; border: 1px dashed var(--text-faint); }
+.foot { position: sticky; bottom: 0; z-index: 5; padding: 14px 18px 28px; background: var(--bg); margin-top: 8px; }
+.btn-big { width: 100%; height: 58px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-line { width: 100%; height: 52px; border-radius: 16px; background: var(--surface-2); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* ===== Mode cuisine ===== */
+.ctop { display: flex; align-items: center; justify-content: space-between; padding: 52px 18px 0; }
+.ctop .awake { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.cook-dots { display: flex; gap: 6px; padding: 14px 18px 0; }
+.cook-dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); }
+.cook-dots i.on { background: var(--accent); }
+.now { background: var(--surface); border-radius: 22px; padding: 22px 20px; margin: 16px 18px 0; min-height: 330px; border: 1px solid var(--hair); display: flex; flex-direction: column; }
+.now small { color: var(--text-faint); font-weight: 600; font-size: 13px; }
+.cook-step { display: none; font-family: var(--serif); font-size: 32px; line-height: 1.15; margin-top: 10px; }
+.cook-step.on { display: block; }
+.now .timer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 8px 0 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--surface-2); }
+.now .timer b { font-family: var(--serif); font-size: 26px; font-weight: 400; }
+.now .timer button { height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.here { margin: 12px 18px 0; }
+.here h3 { font-size: 13px; color: var(--text-faint); margin: 0 0 4px; font-weight: 600; }
+.cnav { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 16px 18px 28px; background: var(--bg); }
+.round { width: 60px; height: 60px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; }
+
+/* ===== Import ===== */
+.lede { color: var(--text-dim); margin: 6px 0 0; }
+.ways { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 16px 18px 0; }
+.way { padding: 14px 10px; border-radius: 16px; background: var(--surface-2); text-align: center; font-size: 13px; font-weight: 600; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.way.on { background: var(--text); color: var(--bg); }
+.prog { display: flex; align-items: center; gap: 12px; }
+.prog .ring { width: 56px; height: 56px; border-radius: 50%; background: conic-gradient(var(--accent) 0 37%, var(--surface-2) 37% 100%); display: grid; place-items: center; flex-shrink: 0; }
+.prog .ring::after { content: '38'; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+.prog b { display: block; }
+.prog small { color: var(--text-faint); }
+.tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.tally div { background: var(--bg); border-radius: 14px; padding: 10px; }
+.tally b { display: block; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+.tally small { font-size: 12px; color: var(--text-dim); line-height: 1.25; display: block; }
+.qrow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.qrow:last-child { border-bottom: 0; }
+.qrow .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qrow .s { font-size: 12px; font-weight: 600; }
+.qrow .s.ok { color: var(--ok); } .qrow .s.todo { color: var(--warn); } .qrow .s.run { color: var(--accent); } .qrow .s.wait { color: var(--text-faint); }
+.sel { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--surface-2); font-weight: 600; }
+.sel small { color: var(--text-faint); font-weight: 400; }
+.est { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-dim); margin: 12px 0; }
+.est b { color: var(--text); }
+</style>
+</head>
+<body class="mock">
+<div class="mock-bar"><a class="back" href="index.html">← Les 3 directions</a></div>
+<div class="phone"><div class="app">
+
+<!-- ========== BIBLIOTHÈQUE ========== -->
+<section class="screen" id="library">
+  <div class="top">
+    <div class="brand"><span class="brand-mark"><svg class="i"><use href="#i-bowl"/></svg></span><span class="brand-name">Recettes</span></div>
+    <button class="icon-btn" aria-label="Rechercher"><svg class="i"><use href="#i-search"/></svg></button>
+  </div>
+  <div class="fridge">
+    <h2>Avec ce que j'ai</h2>
+    <p>Ajoute ce qu'il y a dans ton frigo, je trie les recettes.</p>
+    <div class="tokens"><span class="tok">courgette<svg class="i"><use href="#i-x"/></svg></span><span class="tok">feta<svg class="i"><use href="#i-x"/></svg></span><span class="tok">œufs<svg class="i"><use href="#i-x"/></svg></span><span class="ph">+ ingrédient</span></div>
+  </div>
+  <div class="filters">
+    <button class="f on" data-toggle><svg class="i" style="width:15px;height:15px"><use href="#i-filter"/></svg>Plat</button><button class="f" data-toggle>≤ 30 min</button><button class="f" data-toggle>Végé</button><button class="f" data-toggle>Automne</button><button class="f" data-toggle>Facile</button>
+  </div>
+  <div class="res-h"><b>9 recettes</b><small>Les plus complètes d'abord</small></div>
+  <div class="list">
+    <button class="rec" data-go="recipe"><span class="picto"><svg class="i"><use href="#i-pan"/></svg></span><span class="body"><div class="t">Frittata courgette, feta et menthe</div><div class="m"><span><svg class="i"><use href="#i-clock"/></svg>20 min</span><span>@minute.papillote</span></div><div class="match full">Tu as tout</div></span><span class="badge tested">4/5</span></button>
+    <button class="rec" data-go="recipe"><span class="picto"><svg class="i"><use href="#i-leaf"/></svg></span><span class="body"><div class="t">Galettes de courgette à la feta</div><div class="m"><span><svg class="i"><use href="#i-clock"/></svg>25 min</span><span>@lacuisinedejules</span></div><div class="match miss">Il manque : farine de pois chiche</div></span></button>
+    <button class="rec" data-go="recipe"><span class="picto"><svg class="i"><use href="#i-flame"/></svg></span><span class="body"><div class="t">Tarte fine courgette, ricotta et citron</div><div class="m"><span><svg class="i"><use href="#i-clock"/></svg>?</span><span>@minute.papillote</span></div><div class="match miss">Il manque : pâte feuilletée, ricotta</div></span><span class="badge todo">À compléter</span></button>
+    <button class="rec" data-go="recipe"><span class="picto"><svg class="i"><use href="#i-bowl"/></svg></span><span class="body"><div class="t">Shakshuka verte, épinards et feta</div><div class="m"><span><svg class="i"><use href="#i-clock"/></svg>30 min</span><span>@brunch.club.paris</span></div><div class="match miss">Il manque : épinards</div></span></button>
+    <button class="rec" data-go="recipe"><span class="picto"><svg class="i"><use href="#i-bowl"/></svg></span><span class="body"><div class="t">Orzo crémeux courgette et citron</div><div class="m"><span><svg class="i"><use href="#i-clock"/></svg>25 min</span><span>@pates.du.soir</span></div><div class="match miss">Il manque : orzo, parmesan</div></span></button>
+  </div>
+  <nav class="nav">
+    <button class="on"><svg class="i"><use href="#i-grid"/></svg>Recettes</button>
+    <button><svg class="i"><use href="#i-basket"/></svg>Courses</button>
+    <button data-go="import"><svg class="i"><use href="#i-plus"/></svg>Ajouter</button>
+    <button><svg class="i"><use href="#i-user"/></svg>Compte</button>
+  </nav>
+</section>
+
+<!-- ========== FICHE ========== -->
+<section class="screen" id="recipe">
+  <div class="top"><button class="icon-btn" data-go="library" aria-label="Retour" style="margin-left:-10px"><svg class="i"><use href="#i-back"/></svg></button><button class="icon-btn" aria-label="Modifier"><svg class="i"><use href="#i-pen"/></svg></button></div>
+  <div class="rhead">
+    <span class="shot"></span>
+    <div><h1>Dahl de lentilles corail au lait de coco</h1><div class="by">@epices.et.riz · ajoutée le 12 oct.</div><a href="#"><svg class="i" style="width:16px;height:16px"><use href="#i-ext"/></svg>Voir sur Instagram</a></div>
+  </div>
+  <div class="status"><button>À compléter</button><button class="on">Prête</button><button>Testée</button></div>
+  <div class="card kv">
+    <div><b>10</b><small>min prépa</small></div><div><b>25</b><small>min cuisson</small></div><div><b>Facile</b><small>niveau</small></div><div><b>35</b><small>min au total</small></div>
+  </div>
+  <div class="card">
+    <h2>Ingrédients <span class="serv"><button data-serv="-1">−</button><span data-serv-val>4</span> pers.<button data-serv="1">+</button></span></h2>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">Lentilles corail</span><span class="q"><span data-q="250">250</span> g</span></button>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">Lait de coco</span><span class="q"><span data-q="40">40</span> cl</span></button>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">Tomates concassées</span><span class="q"><span data-q="400">400</span> g</span></button>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">Oignon, ail, gingembre</span><span class="q"></span></button>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">Curry en poudre</span><span class="q" style="color:var(--warn)">? c. à c.</span></button>
+    <div class="warnline"><b>À vérifier</b> · la vidéo dit « une bonne cuillère » : Claude n'a pas fixé de quantité.</div>
+    <button class="tolist"><svg class="i"><use href="#i-basket"/></svg>Ajouter les cochés aux courses</button>
+  </div>
+  <div class="card">
+    <h2>Étapes</h2>
+    <div class="stp"><b>1</b><span>Fais revenir oignon, ail et gingembre 5 min avec le curry.</span></div>
+    <div class="stp"><b>2</b><span>Ajoute lentilles rincées, tomates et lait de coco.</span></div>
+    <div class="stp"><b>3</b><span>Laisse mijoter <span class="tm"><svg class="i" style="width:12px;height:12px"><use href="#i-timer"/></svg>20 min</span> en remuant.</span></div>
+    <div class="stp"><b>4</b><span>Sers avec riz basmati et coriandre.</span></div>
+  </div>
+  <div class="card">
+    <h2>Rangement</h2>
+    <div class="tags"><span>Plat</span><span>Indien</span><span>Vegan</span><span>Sans gluten</span><span class="ai">Hiver · proposé</span></div>
+  </div>
+  <div class="foot"><button class="btn-big" data-go="cook"><svg class="i"><use href="#i-pan"/></svg>Mode cuisine</button></div>
+</section>
+
+<!-- ========== MODE CUISINE ========== -->
+<section class="screen" id="cook">
+  <div class="ctop"><button class="icon-btn" data-go="recipe" aria-label="Quitter" style="margin-left:-10px"><svg class="i"><use href="#i-x"/></svg></button><span class="awake"><svg class="i" style="width:14px;height:14px"><use href="#i-sun"/></svg>Écran allumé</span></div>
+  <div class="cook-dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="now">
+    <small>Étape <span data-cook-n>1</span> sur 4 · Dahl de lentilles corail</small>
+    <div class="cook-step on">Fais revenir oignon, ail et gingembre 5 min avec le curry.</div>
+    <div class="cook-step">Ajoute les lentilles rincées, les tomates et le lait de coco.</div>
+    <div class="cook-step">Laisse mijoter 20 min en remuant de temps en temps.</div>
+    <div class="cook-step">Sers avec du riz basmati et de la coriandre.</div>
+    <div class="timer"><span><b>05:00</b></span><button>Lancer</button></div>
+  </div>
+  <div class="here card" style="margin-top:12px">
+    <h3>Pour cette étape</h3>
+    <button class="irow done" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">1 oignon</span></button>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">2 gousses d'ail, 1 cm de gingembre</span></button>
+    <button class="irow" data-check><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="n">Curry en poudre</span></button>
+  </div>
+  <div class="cnav"><button class="round" data-step="-1" aria-label="Précédente"><svg class="i"><use href="#i-back"/></svg></button><button class="btn-big" data-step="1">Étape suivante</button></div>
+</section>
+
+<!-- ========== IMPORT / AJOUT ========== -->
+<section class="screen" id="import">
+  <div class="top"><button class="icon-btn" data-go="library" aria-label="Retour" style="margin-left:-10px"><svg class="i"><use href="#i-back"/></svg></button><span></span></div>
+  <div class="pad"><h1 style="font-size:34px">Ajouter</h1><p class="lede">Un export complet, une vidéo partagée ou des captures.</p></div>
+  <div class="ways">
+    <button class="way on"><svg class="i"><use href="#i-upload"/></svg>Export</button>
+    <button class="way"><svg class="i"><use href="#i-link"/></svg>Lien</button>
+    <button class="way"><svg class="i"><use href="#i-image"/></svg>Captures</button>
+  </div>
+  <div class="card">
+    <h2 style="font-size:20px">Collection</h2>
+    <div class="sel">Idées repas <small>102 · modifiée le 18 nov.</small></div>
+    <div class="est"><span>Déjà importées</span><b>0</b></div>
+    <div class="est" style="margin-top:-6px"><span>Coût estimé · durée</span><b>≈ 1,10 € · 4 min</b></div>
+    <button class="btn-big">Lancer l'import</button>
+  </div>
+  <div class="card">
+    <div class="prog"><span class="ring"></span><div><b>Claude lit les légendes</b><small>38 sur 102 · tu peux fermer l'appli</small></div></div>
+    <div class="tally">
+      <div><b>24</b><small>prêtes à relire</small></div>
+      <div><b>9</b><small>à compléter</small></div>
+      <div><b>5</b><small>« commente pour recevoir »</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qrow"><span class="n">Dahl de lentilles corail au lait de coco</span><span class="s ok">Prête à relire</span></div>
+    <div class="qrow"><span class="n">Shakshuka aux poivrons grillés</span><span class="s todo">À compléter</span></div>
+    <div class="qrow"><span class="n">Cookies au beurre noisette</span><span class="s ok">Prête à relire</span></div>
+    <div class="qrow"><span class="n">Reel de @wok.and.roll.fr</span><span class="s run">En cours</span></div>
+    <div class="qrow"><span class="n">Reel de @sucre.et.sel</span><span class="s wait">En attente</span></div>
+  </div>
+  <div style="height:30px"></div>
+</section>
+
+</div></div>
+<script src="shared/frame.js"></script>
+</body>
+</html>

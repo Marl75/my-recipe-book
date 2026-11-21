@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A · Carnet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/frame.css">
+<style>
+/* ===== Direction A — Carnet : carnet de cuisine éditorial ===== */
+.app {
+  --bg: #F6F1E7; --paper: #FBF8F1; --ink: #2A2420; --ink-2: #6E645B; --ink-3: #9A8F84;
+  --rule: #E4DACB; --accent: #B4532A; --accent-soft: #F1DFD3; --ok: #5C7A4A; --warn: #B07A1E; --warn-soft: #F4E7CC;
+  --serif: 'Fraunces', Georgia, serif; --sans: 'Inter', -apple-system, system-ui, sans-serif;
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.45;
+}
+.app[data-theme="dark"] {
+  --bg: #1A1714; --paper: #221E1A; --ink: #EFE7DC; --ink-2: #B3A89C; --ink-3: #847A70;
+  --rule: #352E28; --accent: #E58C60; --accent-soft: #3A2A21; --ok: #9DBB86; --warn: #E2B45C; --warn-soft: #3A3020;
+}
+.app * { box-sizing: border-box; }
+:where(.app) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.i { width: 20px; height: 20px; flex-shrink: 0; }
+.pad { padding: 0 22px; }
+.serif { font-family: var(--serif); }
+
+/* En-tête */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 54px 22px 6px; }
+.top .icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-2); }
+h1.big { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1; letter-spacing: -0.02em; margin: 6px 0 4px; }
+.sub { color: var(--ink-2); font-size: 14px; margin: 0; }
+
+/* Recherche */
+.search { display: flex; align-items: center; gap: 10px; margin: 20px 22px 4px; padding: 10px 0; border-bottom: 1.5px solid var(--ink); color: var(--ink-2); }
+.search span { flex: 1; }
+.search .ing { font-size: 13px; color: var(--accent); font-weight: 600; }
+
+/* Onglets texte */
+.tabs { display: flex; gap: 20px; overflow-x: auto; padding: 14px 22px 0; scrollbar-width: none; }
+.tabs button { white-space: nowrap; font-size: 15px; color: var(--ink-3); padding-bottom: 8px; border-bottom: 2px solid transparent; }
+.tabs button.on { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+
+/* Liste de recettes */
+.sect { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 22px 6px; }
+.sect h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 21px; margin: 0; }
+.sect small { color: var(--ink-3); font-size: 13px; }
+.row { display: flex; gap: 14px; align-items: center; width: 100%; padding: 14px 22px; text-align: left; border-bottom: 1px solid var(--rule); }
+.row:last-child { border-bottom: 0; }
+.thumb { width: 64px; height: 64px; border-radius: 6px; background: var(--c, #C9B79C); position: relative; overflow: hidden; flex-shrink: 0; }
+.thumb::after { content: ''; position: absolute; inset: 22% 18%; border-radius: 50%; background: var(--d, #E9DCC5); box-shadow: 0 0 0 4px rgba(255,255,255,.35); }
+.row .t { font-family: var(--serif); font-size: 18px; line-height: 1.2; font-weight: 500; }
+.row .m { color: var(--ink-2); font-size: 13px; margin-top: 3px; }
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; margin-top: 5px; }
+.st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.st.todo { color: var(--warn); } .st.ready { color: var(--ink-2); } .st.tested { color: var(--ok); }
+
+/* Barre du bas */
+.nav { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: space-around; align-items: center; padding: 10px 22px 28px; background: var(--bg); border-top: 1px solid var(--rule); margin-top: 20px; }
+.nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--ink-3); min-width: 64px; }
+.nav button.on { color: var(--ink); }
+.nav .add { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; min-width: 0; }
+
+/* ===== Fiche ===== */
+.hero { height: 300px; background: #C98E5A; position: relative; }
+.hero::after { content: ''; position: absolute; left: 50%; top: 52%; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; background: #EAD3A8; box-shadow: 0 0 0 14px #F4EBDD, inset 0 0 0 30px #D9A35F; }
+.hero .bar { position: absolute; top: 50px; left: 16px; right: 16px; display: flex; justify-content: space-between; z-index: 2; }
+.hero .bar button { width: 40px; height: 40px; border-radius: 50%; background: rgba(251,248,241,.92); color: #2A2420; display: grid; place-items: center; }
+.hero .cap { position: absolute; bottom: 12px; right: 16px; z-index: 2; font-size: 11px; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 4px; }
+.kicker { color: var(--accent); font-size: 13px; font-weight: 600; margin: 22px 0 6px; }
+h1.title { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 10px; }
+.src { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink-2); padding: 10px 0 16px; border-bottom: 1px solid var(--rule); }
+.src a { color: var(--accent); font-weight: 600; text-decoration: none; display: inline-flex; gap: 5px; align-items: center; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+.facts div { padding: 14px 0; }
+.facts div + div { border-left: 1px solid var(--rule); padding-left: 14px; }
+.facts b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+.facts small { color: var(--ink-3); font-size: 12px; }
+.servings { display: flex; align-items: center; gap: 8px; }
+.servings button { width: 26px; height: 26px; border: 1px solid var(--rule); border-radius: 50%; display: grid; place-items: center; font-size: 16px; color: var(--ink-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0 4px; }
+.tag { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2); }
+h2.h { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 28px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+h2.h small { font-family: var(--sans); font-size: 13px; color: var(--accent); font-weight: 600; }
+.ing-list { list-style: none; margin: 0; padding: 0; }
+.ing-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dotted var(--rule); }
+.ing-list .q { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+.unsure { background: var(--warn-soft); margin: 0 -10px; padding: 9px 10px !important; border-radius: 6px; border-bottom: 0 !important; }
+.unsure .q { color: var(--warn); font-weight: 600; }
+.note-unsure { font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 38px 1fr; gap: 6px; padding: 10px 0; }
+.steps li::before { content: counter(s); font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--accent); }
+.perso { background: var(--paper); border-left: 3px solid var(--accent); padding: 12px 14px; font-family: var(--serif); font-style: italic; font-size: 16px; margin: 4px 0; }
+.status-line { display: flex; gap: 0; margin: 10px 0 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.status-line button { flex: 1; padding: 10px 0; font-size: 14px; color: var(--ink-2); }
+.status-line button + button { border-left: 1px solid var(--rule); }
+.status-line button.on { background: var(--ink); color: var(--bg); font-weight: 600; }
+.cta { position: sticky; bottom: 0; z-index: 5; padding: 14px 22px 30px; background: linear-gradient(to top, var(--bg) 70%, transparent); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border-radius: 10px; background: var(--ink); color: var(--bg) !important; font-weight: 600; font-size: 16px; }
+.btn.ghost { background: transparent; color: var(--ink) !important; border: 1px solid var(--ink); }
+.btn.acc { background: var(--accent); color: #fff !important; }
+
+/* ===== Mode cuisine ===== */
+#cook { background: var(--paper); }
+.cook-top { display: flex; justify-content: space-between; align-items: center; padding: 54px 22px 0; color: var(--ink-2); font-size: 13px; }
+.cook-top .awake { display: inline-flex; align-items: center; gap: 6px; }
+.cook-dots { display: flex; gap: 6px; padding: 18px 22px 0; }
+.cook-dots i { flex: 1; height: 3px; background: var(--rule); border-radius: 2px; }
+.cook-dots i.on { background: var(--accent); }
+.cook-n { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); padding: 28px 22px 0; }
+.cook-step { display: none; padding: 8px 22px 0; font-family: var(--serif); font-size: 31px; line-height: 1.22; letter-spacing: -0.01em; min-height: 300px; }
+.cook-step.on { display: block; }
+.cook-step em { font-style: normal; background: var(--accent-soft); padding: 0 4px; border-radius: 3px; }
+.cook-ing { margin: 10px 22px 0; border-top: 1px solid var(--rule); padding-top: 12px; }
+.cook-ing h3 { font-size: 13px; color: var(--ink-3); font-weight: 600; margin: 0 0 6px; }
+.chk { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; font-size: 17px; text-align: left; }
+.chk .box { width: 24px; height: 24px; border: 1.5px solid var(--ink-3); border-radius: 5px; display: grid; place-items: center; color: transparent; }
+.chk.done { color: var(--ink-3); text-decoration: line-through; }
+.chk.done .box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.cook-nav { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 16px 22px 30px; background: var(--paper); }
+
+/* ===== Import ===== */
+.lead { font-family: var(--serif); font-size: 18px; line-height: 1.4; color: var(--ink-2); margin: 10px 0 0; }
+.step-h { display: flex; gap: 12px; align-items: baseline; margin: 30px 0 10px; }
+.step-h b { font-family: var(--serif); font-size: 26px; color: var(--accent); font-weight: 500; }
+.step-h span { font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.drop { border: 1.5px dashed var(--ink-3); border-radius: 10px; padding: 18px; display: flex; gap: 14px; align-items: center; background: var(--paper); }
+.drop .i { width: 28px; height: 28px; color: var(--accent); }
+.drop b { display: block; }
+.drop small { color: var(--ink-2); }
+.file-ok { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--ok); margin-top: 8px; }
+.radio { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border-bottom: 1px solid var(--rule); text-align: left; }
+.radio .dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink-3); flex-shrink: 0; }
+.radio.on .dot { border: 6px solid var(--accent); }
+.radio .n { flex: 1; }
+.radio small { color: var(--ink-3); display: block; font-size: 12px; }
+.sum { background: var(--paper); border-radius: 10px; padding: 14px 16px; font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 4px 0; }
+.sum div b { font-variant-numeric: tabular-nums; }
+.sum .cost { border-top: 1px solid var(--rule); margin-top: 6px; padding-top: 10px; font-weight: 600; }
+.progress { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; margin: 10px 0 6px; }
+.progress i { display: block; height: 100%; width: 37%; background: var(--accent); }
+.field { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--ink-3); }
+.clip { display: flex; gap: 12px; align-items: center; background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 14px; }
+.clip b { color: var(--accent); }
+.or { text-align: center; color: var(--ink-3); font-size: 13px; margin: 12px 0; font-family: var(--serif); font-style: italic; }
+</style>
+</head>
+<body class="mock">
+<div class="mock-bar"><a class="back" href="index.html">← Les 3 directions</a></div>
+<div class="phone"><div class="app">
+
+<!-- ========== BIBLIOTHÈQUE ========== -->
+<section class="screen" id="library">
+  <div class="top">
+    <span class="serif" style="font-size:17px;font-weight:500">Recettes</span>
+    <button class="icon" aria-label="Compte"><svg class="i"><use href="#i-user"/></svg></button>
+  </div>
+  <div class="pad">
+    <h1 class="big">Le carnet</h1>
+    <p class="sub">102 recettes, dont 14 à compléter</p>
+  </div>
+  <div class="search"><svg class="i"><use href="#i-search"/></svg><span>Un plat, un ingrédient, un compte…</span><button class="ing">Avec ce que j'ai</button></div>
+  <div class="tabs">
+    <button class="on">Tout</button><button>Plats</button><button>Desserts</button><button>Apéros</button><button>Petit-déj</button><button>Boissons</button>
+  </div>
+
+  <div class="sect"><h2>De saison, en novembre</h2><small>Tout voir</small></div>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#C98E5A;--d:#EAD3A8"></span>
+    <span><div class="t">Velouté de potimarron, châtaignes et noisettes</div><div class="m">40 min · Végé · @potager.du.dimanche</div><span class="st tested">Testée · 5/5</span></span>
+  </button>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#8C6A4C;--d:#D9B98C"></span>
+    <span><div class="t">Gnocchis à la poêle, beurre noisette et sauge</div><div class="m">20 min · Végé · @lacuisinedejules</div><span class="st ready">Prête</span></span>
+  </button>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#B7703A;--d:#F0C77A"></span>
+    <span><div class="t">Dahl de lentilles corail au lait de coco</div><div class="m">35 min · Vegan · Sans gluten · @epices.et.riz</div><span class="st ready">Prête</span></span>
+  </button>
+
+  <div class="sect"><h2>À compléter</h2><small>14</small></div>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#6F8A5B;--d:#D7E3B5"></span>
+    <span><div class="t">Tarte fine courgette, ricotta et citron</div><div class="m">Recette seulement dans la vidéo · @minute.papillote</div><span class="st todo">À compléter</span></span>
+  </button>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#A9483A;--d:#F1B59C"></span>
+    <span><div class="t">Shakshuka aux poivrons grillés</div><div class="m">« Commente RECETTE » · @brunch.club.paris</div><span class="st todo">À compléter</span></span>
+  </button>
+
+  <div class="sect"><h2>Ajoutées récemment</h2><small>Tout voir</small></div>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#4E6B7A;--d:#F4D6A0"></span>
+    <span><div class="t">Curry vert de crevettes, riz jasmin</div><div class="m">30 min · Thaï · @wok.and.roll.fr</div><span class="st ready">Prête</span></span>
+  </button>
+  <button class="row" data-go="recipe">
+    <span class="thumb" style="--c:#7A5236;--d:#C99466"></span>
+    <span><div class="t">Cookies au beurre noisette et fleur de sel</div><div class="m">25 min · Dessert · @sucre.et.sel</div><span class="st tested">Testée · 4/5 · À refaire</span></span>
+  </button>
+
+  <nav class="nav">
+    <button class="on"><svg class="i"><use href="#i-grid"/></svg>Recettes</button>
+    <button class="add" data-go="import" aria-label="Ajouter"><svg class="i"><use href="#i-plus"/></svg></button>
+    <button><svg class="i"><use href="#i-basket"/></svg>Courses</button>
+  </nav>
+</section>
+
+<!-- ========== FICHE ========== -->
+<section class="screen" id="recipe">
+  <div class="hero">
+    <div class="bar"><button data-go="library" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button><button aria-label="Modifier"><svg class="i"><use href="#i-pen"/></svg></button></div>
+    <span class="cap">Ma capture</span>
+  </div>
+  <div class="pad">
+    <div class="kicker">Plat · Végé · Automne</div>
+    <h1 class="title">Velouté de potimarron, châtaignes et noisettes</h1>
+    <div class="src"><span>Par @potager.du.dimanche</span><a href="#"><svg class="i" style="width:16px;height:16px"><use href="#i-ext"/></svg>Voir sur Instagram</a></div>
+    <div class="facts">
+      <div><b>15 min</b><small>Préparation</small></div>
+      <div><b>25 min</b><small>Cuisson</small></div>
+      <div><div class="servings"><button data-serv="-1">−</button><b data-serv-val>4</b><button data-serv="1">+</button></div><small>Portions</small></div>
+    </div>
+    <div class="tags"><span class="tag">Facile</span><span class="tag">Sans gluten</span><span class="tag">Soupe</span><span class="tag">Batch cooking</span></div>
+
+    <h2 class="h">Ingrédients <small>+ Courses</small></h2>
+    <ul class="ing-list">
+      <li><span>Potimarron</span><span class="q"><span data-q="1">1</span> (env. 1,2 kg)</span></li>
+      <li><span>Châtaignes cuites</span><span class="q"><span data-q="200">200</span> g</span></li>
+      <li><span>Oignon jaune</span><span class="q"><span data-q="1">1</span></span></li>
+      <li><span>Bouillon de légumes</span><span class="q"><span data-q="80">80</span> cl</span></li>
+      <li class="unsure"><span>Crème de coco</span><span class="q">À vérifier</span></li>
+      <li><span>Noisettes torréfiées</span><span class="q"><span data-q="40">40</span> g</span></li>
+      <li><span>Huile d'olive, sel, poivre</span><span class="q"></span></li>
+    </ul>
+    <p class="note-unsure">La légende cite la crème de coco sans quantité. Claude ne l'a pas devinée : à toi de la compléter.</p>
+
+    <h2 class="h">Préparation</h2>
+    <ol class="steps">
+      <li>Coupe le potimarron en cubes, sans l'éplucher. Émince l'oignon.</li>
+      <li>Fais revenir l'oignon 3 min dans l'huile, ajoute le potimarron et les châtaignes.</li>
+      <li>Couvre de bouillon et laisse cuire 25 min à frémissement.</li>
+      <li>Mixe avec la crème de coco, rectifie l'assaisonnement.</li>
+      <li>Sers avec les noisettes concassées et un filet d'huile.</li>
+    </ol>
+
+    <h2 class="h">Ma note</h2>
+    <p class="perso">Doubler les châtaignes, et un peu de piment d'Espelette à la fin.</p>
+    <div class="status-line"><button>À compléter</button><button>Prête</button><button class="on">Testée · 5/5</button></div>
+  </div>
+  <div class="cta"><button class="btn acc" data-go="cook"><svg class="i"><use href="#i-pan"/></svg>Cuisiner</button></div>
+</section>
+
+<!-- ========== MODE CUISINE ========== -->
+<section class="screen" id="cook">
+  <div class="cook-top">
+    <button data-go="recipe" style="display:inline-flex;gap:6px;align-items:center"><svg class="i"><use href="#i-x"/></svg>Quitter</button>
+    <span class="awake"><svg class="i" style="width:16px;height:16px"><use href="#i-sun"/></svg>Écran allumé</span>
+  </div>
+  <div class="cook-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="cook-n">Étape <span data-cook-n>1</span> sur 5</div>
+  <div class="cook-step on">Coupe le <em>potimarron</em> en cubes, sans l'éplucher. Émince l'<em>oignon</em>.</div>
+  <div class="cook-step">Fais revenir l'oignon 3 min dans l'huile, ajoute le potimarron et les <em>châtaignes</em>.</div>
+  <div class="cook-step">Couvre de <em>bouillon</em> et laisse cuire 25 min à frémissement.</div>
+  <div class="cook-step">Mixe avec la <em>crème de coco</em>, rectifie l'assaisonnement.</div>
+  <div class="cook-step">Sers avec les <em>noisettes</em> concassées et un filet d'huile.</div>
+  <div class="cook-ing">
+    <h3>Ingrédients</h3>
+    <button class="chk done" data-check><span class="box"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></span>1 potimarron</button>
+    <button class="chk" data-check><span class="box"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></span>1 oignon jaune</button>
+    <button class="chk" data-check><span class="box"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></span>200 g de châtaignes</button>
+    <button class="chk" data-check><span class="box"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></span>80 cl de bouillon</button>
+  </div>
+  <div class="cook-nav">
+    <button class="btn ghost" data-step="-1">Avant</button>
+    <button class="btn" data-step="1">Étape suivante</button>
+  </div>
+</section>
+
+<!-- ========== IMPORT / AJOUT ========== -->
+<section class="screen" id="import">
+  <div class="top"><button class="icon" data-go="library" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button><span></span></div>
+  <div class="pad">
+    <h1 class="big">Ajouter</h1>
+    <p class="lead">Ramène tes vidéos enregistrées. Claude écrit les fiches, tu les relis.</p>
+
+    <div class="clip"><svg class="i"><use href="#i-clip"/></svg><span>Lien Instagram dans le presse-papiers : <b>instagram.com/reel/C9x…</b></span></div>
+
+    <div class="step-h"><b>1</b><span>Ton export Instagram</span></div>
+    <div class="drop"><svg class="i"><use href="#i-upload"/></svg><div><b>Glisse le .zip ou le .json</b><small>Lu sur ton téléphone, rien n'est envoyé</small></div></div>
+    <div class="file-ok"><svg class="i" style="width:18px;height:18px"><use href="#i-check"/></svg>instagram-export-2026-11-20.zip · 11 collections</div>
+
+    <div class="step-h"><b>2</b><span>La collection à importer</span></div>
+    <button class="radio on"><span class="dot"></span><span class="n">Idées repas<small>Modifiée le 18 nov. 2026</small></span>102</button>
+    <button class="radio"><span class="dot"></span><span class="n">Sport<small>Modifiée le 2 nov. 2026</small></span>105</button>
+    <button class="radio"><span class="dot"></span><span class="n">Sport<small>Modifiée le 14 mars 2025</small></span>3</button>
+    <button class="radio" style="border:0"><span class="dot"></span><span class="n">Destinations voyage<small>Modifiée le 9 oct. 2026</small></span>27</button>
+
+    <div class="step-h"><b>3</b><span>Avant de lancer</span></div>
+    <div class="sum">
+      <div><span>Publications</span><b>102</b></div>
+      <div><span>Déjà dans le carnet</span><b>0</b></div>
+      <div><span>Sans lien (ignorées)</span><b>0</b></div>
+      <div class="cost"><span>Lecture par Claude</span><b>≈ 1,10 € · 4 min</b></div>
+    </div>
+    <div class="progress"><i></i></div>
+    <p class="sub" style="font-size:13px">38 sur 102 · tu peux fermer l'appli, ça continue</p>
+
+    <div class="step-h" style="margin-top:36px"><b>+</b><span>Ou une seule vidéo</span></div>
+    <div class="field">Lien de la vidéo</div>
+    <div class="or">puis</div>
+    <div class="field" style="height:84px">Colle la légende copiée depuis Instagram</div>
+    <div class="or">ou</div>
+    <button class="btn ghost"><svg class="i"><use href="#i-image"/></svg>Ajouter des captures d'écran</button>
+    <div style="height:30px"></div>
+  </div>
+</section>
+
+</div></div>
+<script src="shared/frame.js"></script>
+</body>
+</html>
