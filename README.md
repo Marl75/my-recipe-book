@@ -4,7 +4,7 @@ A progressive web app to keep your own recipes: photos you took, rating, tips, t
 
 Same family as [My Collection](https://github.com/Marl75/mes-livres) and [Routine](https://github.com/Marl75/fitness-coach).
 
-**Try it without an account: open `index.html?demo`** (sample recipe book, nothing is saved).
+**Live app: [marl75.github.io/my-recipe-book](https://marl75.github.io/my-recipe-book/)** · **[demo without an account](https://marl75.github.io/my-recipe-book/?demo)** (sample recipe book, nothing is saved)
 
 ## Features
 
@@ -20,7 +20,7 @@ Same family as [My Collection](https://github.com/Marl75/mes-livres) and [Routin
 ## Stack
 
 - Plain HTML, CSS and JavaScript, no build step
-- [Firebase](https://firebase.google.com/) Authentication (email and password) and Firestore; security rules in `firestore.rules`
+- [Firebase](https://firebase.google.com/) Authentication (email and password) and Firestore, project `my-recipe-book-c8lff`; security rules in `firestore.rules`, deployed with `firebase deploy --only firestore:rules`
 - Without a Firebase configuration (`js/config.js`), or with `?demo` in the address, the app opens in demo mode (`js/demo.js`)
 - Language follows the browser; `?lang=en` or `?lang=fr` forces it, and the choice made in the menu is remembered
 
