@@ -1,13 +1,12 @@
 {
-  "name": "Cookbook",
-  "short_name": "Cookbook",
-  "description": "Tes recettes enregistrées sur Instagram, rangées en fiches",
-  "lang": "fr",
+  "name": "My Recipe Book",
+  "short_name": "Recipe Book",
+  "description": "Mon carnet de recettes : photos, notes, astuces et équivalences sans balance",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#e9eee5",
+  "theme_color": "#b5553a",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

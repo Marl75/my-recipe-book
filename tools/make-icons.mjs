@@ -1,9 +1,9 @@
-// Fabrique les icônes PNG de l'appli (assiette vue de dessus sur fond rouge tomate), sans dépendance.
+// Fabrique les icônes PNG de My Recipe Book (assiette sauge vue de dessus sur fond terre cuite), sans dépendance.
 // Usage : node tools/make-icons.mjs   (écrit icon-32.png, icon-180.png, icon-192.png, icon-512.png, icon-maskable-512.png)
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-const RED = [216, 67, 43], PLATE = [247, 242, 234], FOOD = [242, 177, 90], HERB = [94, 125, 61];
+const RED = [181, 85, 58], PLATE = [233, 238, 229], FOOD = [242, 192, 120], HERB = [95, 132, 89];
 
 function crc32(buf) {
   let c, crc = 0xffffffff;

@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Règles de sécurité de la base Firestore de My Recipe Book.
+// À coller dans la console Firebase (Firestore Database > Règles) une fois le projet créé.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    // Fiche du compte : identifiant du carnet et prénom, visible par son propriétaire seulement
+    match /users/{userId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Un carnet. Son identifiant (24 caractères aléatoires) est le lien de partage :
+    // lisible par tous quand shared est vrai (get seulement, impossible de lister les carnets)
+    match /books/{bookId} {
+      function validBook(d) {
+        return d.keys().hasOnly(['owner', 'ownerName', 'shared', 'updatedAt'])
+          && d.owner == request.auth.uid
+          && d.ownerName is string && d.ownerName.size() <= 60
+          && d.shared is bool;
+      }
+      allow get: if resource.data.shared == true || (signedIn() && resource.data.owner == request.auth.uid);
+      allow create: if signedIn() && validBook(request.resource.data);
+      allow update: if signedIn() && resource.data.owner == request.auth.uid && validBook(request.resource.data);
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      function book() { return get(/databases/$(database)/documents/books/$(bookId)).data; }
+      function canRead() { return book().shared == true || (signedIn() && book().owner == request.auth.uid); }
+      function isOwner() { return signedIn() && book().owner == request.auth.uid; }
+
+      // Recettes : lisibles avec le carnet, modifiables par son propriétaire, taille bornée
+      match /recipes/{recipeId} {
+        function validRecipe(d) {
+          return d.title is string && d.title.size() > 0 && d.title.size() <= 120
+            && (!('ingredients' in d) || (d.ingredients is string && d.ingredients.size() <= 20000))
+            && (!('steps' in d) || (d.steps is string && d.steps.size() <= 40000))
+            && (!('notes' in d) || (d.notes is string && d.notes.size() <= 10000))
+            && (!('thumb' in d) || d.thumb == null || (d.thumb is string && d.thumb.size() <= 150000))
+            && (!('photoIds' in d) || (d.photoIds is list && d.photoIds.size() <= 6))
+            && (!('tags' in d) || (d.tags is list && d.tags.size() <= 15));
+        }
+        allow read: if canRead();
+        allow create, update: if isOwner() && validRecipe(request.resource.data);
+        allow delete: if isOwner();
+      }
+
+      // Photos réduites (JPEG en data URL), une par document
+      match /photos/{photoId} {
+        allow read: if canRead();
+        allow create, update: if isOwner()
+          && request.resource.data.keys().hasOnly(['recipeId', 'n', 'data'])
+          && request.resource.data.data is string && request.resource.data.data.size() <= 900000;
+        allow delete: if isOwner();
+      }
+    }
+
+    // Tout le reste est interdit
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

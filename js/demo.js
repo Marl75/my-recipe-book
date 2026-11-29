@@ -1,224 +1,109 @@
-// ===== RECETTES D'EXEMPLE (mode démo) =====
-// Entièrement inventées : comptes, légendes et liens ne renvoient à aucune vraie publication.
-// Chaque texte est donné [français, anglais] ; demoRecipes() construit les fiches dans la langue de l'appli.
-// Ingrédient : [quantité, unité, nom FR, nom EN, incertain, nom simple FR, nom simple EN]
-// Étape : [texte FR, texte EN, minuteur en minutes]
+// ===== MODE DÉMO (?demo, ou sans configuration Firebase) =====
+// Un carnet d'exemple, sans compte. Les modifications restent dans l'onglet ouvert :
+// rien n'est enregistré, tout revient à l'état d'origine au rechargement.
+// Les photos sont dessinées (SVG) pour ne rien télécharger.
 
-const DEMO_RECIPES = [
-  { id: 'DmLentil01a', owner: 'epices.et.riz', ago: 40, status: 'ready', verdict: 'partial',
-    title: ['Dahl de lentilles corail au lait de coco', 'Red lentil dahl with coconut milk'],
-    course: 'main', cuisine: ['Indienne', 'Indian'], diet: ['vegan', 'glutenfree'], season: ['autumn', 'winter'], level: 'easy',
-    prep: 10, cook: 25, servings: 4, art: ['#2F5D50', '#E3C16F', '#C2552F'],
-    ings: [[250, 'g', 'Lentilles corail', 'Red lentils'], [40, 'cl', 'Lait de coco', 'Coconut milk'], [400, 'g', 'Tomates concassées', 'Chopped tomatoes'],
-      [1, '', 'Oignon', 'Onion'], [2, 'clove', 'Ail', 'Garlic'], [2, 'cm', 'Gingembre frais', 'Fresh ginger'], [null, 'tbsp', 'Curry en poudre', 'Curry powder', true]],
-    steps: [['Fais revenir l’oignon, l’ail et le gingembre 5 min avec le curry.', 'Fry the onion, garlic and ginger with the curry for 5 min.', 5],
-      ['Ajoute les lentilles rincées, les tomates et le lait de coco.', 'Add the rinsed lentils, tomatoes and coconut milk.'],
-      ['Laisse mijoter 20 min en remuant de temps en temps.', 'Simmer for 20 min, stirring now and then.', 20],
-      ['Sers avec du riz basmati et de la coriandre.', 'Serve with basmati rice and coriander.']],
-    caption: ['Le dahl du dimanche soir 🍛 250 g de lentilles corail, 40 cl de lait de coco, une boîte de tomates, oignon, ail, gingembre et une bonne cuillère de curry…', 'Sunday night dahl 🍛 250 g red lentils, 400 ml coconut milk, a can of tomatoes, onion, garlic, ginger and a good spoon of curry…'],
-    hashtags: ['dahl', 'veganrecipes', 'batchcooking'] },
+const DEMO_ART = {
+  crumble: ['#8f4f26', '#e1b56e', [[30, 35, 14, '#e8c27a'], [65, 55, 18, '#d9a75a'], [45, 72, 12, '#c98b45'], [72, 28, 9, '#f0d39a']]],
+  soup: ['#3e4d36', '#6b7f5c', [[50, 50, 40, '#fff6e6'], [50, 50, 35, '#f0a040'], [44, 44, 4, '#fff6e6'], [56, 52, 3, '#5f7d3a']]],
+  risotto: ['#2f3a44', '#4b5966', [[50, 50, 44, '#dddddd'], [50, 50, 39, '#efe2c4'], [40, 45, 7, '#7a5a3a'], [62, 58, 6, '#6b4d30'], [55, 38, 5, '#7a5a3a']]],
+  tabbouleh: ['#a8916b', '#c9b38f', [[50, 50, 44, '#f3efe6'], [50, 50, 39, '#7fae4a'], [36, 40, 6, '#d94a3a'], [60, 60, 5, '#d94a3a'], [58, 36, 4, '#e8d27a']]],
+  gratin: ['#c48a3a', '#e8c47b', [[38, 38, 11, '#c9862f'], [62, 60, 10, '#b5701f'], [55, 30, 7, '#d29a45'], [30, 66, 8, '#b5701f']]],
+  choco: ['#b89a7a', '#d9c7b0', [[50, 50, 37, '#5a3322'], [50, 50, 31, '#3b2116'], [58, 42, 5, '#f2e6d8']]],
+  tarte: ['#36505e', '#5d7d8f', [[50, 50, 42, '#e2b569'], [50, 50, 35, '#f3d64e'], [50, 50, 8, '#fff5c4']]],
+  quiche: ['#55613e', '#7d8a5c', [[50, 50, 42, '#d9a75a'], [50, 50, 36, '#f1d48a'], [40, 44, 6, '#5f8a3a'], [60, 56, 5, '#b5553a']]],
+};
 
-  { id: 'DmSquash02b', owner: 'potager.du.dimanche', ago: 25, status: 'tested', rating: 5,
-    note: ['Doubler les châtaignes, et un peu de piment d’Espelette à la fin.', 'Double the chestnuts, and a pinch of chilli at the end.'],
-    title: ['Velouté de potimarron, châtaignes et noisettes', 'Red kuri squash soup with chestnuts and hazelnuts'],
-    course: 'starter', cuisine: ['Française', 'French'], diet: ['vegetarian', 'glutenfree'], season: ['autumn'], level: 'easy',
-    prep: 15, cook: 25, servings: 4, art: ['#C98E5A', '#EAD3A8', '#8C6A4C'],
-    ings: [[1, '', 'Potimarron (environ 1,2 kg)', 'Red kuri squash (about 1.2 kg)', false, 'potimarron', 'squash'], [200, 'g', 'Châtaignes cuites', 'Cooked chestnuts'],
-      [1, '', 'Oignon jaune', 'Yellow onion', false, 'oignon', 'onion'], [80, 'cl', 'Bouillon de légumes', 'Vegetable stock'], [20, 'cl', 'Crème de coco', 'Coconut cream'], [40, 'g', 'Noisettes torréfiées', 'Roasted hazelnuts']],
-    steps: [['Coupe le potimarron en cubes, sans l’éplucher. Émince l’oignon.', 'Cut the squash into cubes, skin on. Slice the onion.'],
-      ['Fais revenir l’oignon 3 min, ajoute le potimarron et les châtaignes.', 'Fry the onion for 3 min, add the squash and chestnuts.', 3],
-      ['Couvre de bouillon et laisse cuire 25 min à frémissement.', 'Cover with stock and simmer for 25 min.', 25],
-      ['Mixe avec la crème de coco, rectifie l’assaisonnement.', 'Blend with the coconut cream, season to taste.'],
-      ['Sers avec les noisettes concassées et un filet d’huile.', 'Serve with crushed hazelnuts and a drizzle of oil.']],
-    caption: ['Velouté d’automne, le plus doux de la saison. Potimarron, châtaignes, noisettes…', 'Autumn soup, the softest of the season. Squash, chestnuts, hazelnuts…'], hashtags: ['soupe', 'automne'] },
+function demoPhoto(kind) {
+  const [a, b, circles] = DEMO_ART[kind];
+  const c = circles.map(([x, y, r, f]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="100" height="80" fill="url(#g)"/><g transform="translate(0,-10)">${c}</g></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
 
-  { id: 'DmChicken03', owner: 'table.de.mamie.rose', ago: 12, status: 'ready', verdict: 'partial',
-    title: ['Poulet rôti au citron confit et olives', 'Roast chicken with preserved lemon and olives'],
-    course: 'main', cuisine: ['Méditerranéenne', 'Mediterranean'], diet: ['glutenfree', 'dairyfree'], season: ['winter', 'spring'], level: 'easy',
-    prep: 15, cook: 70, servings: 4, art: ['#C2552F', '#F2B15A', '#5E7D3D'],
-    ings: [[1, '', 'Poulet fermier (1,6 kg)', 'Free-range chicken (1.6 kg)', false, 'poulet', 'chicken'], [2, '', 'Citrons confits', 'Preserved lemons'], [100, 'g', 'Olives vertes', 'Green olives'],
-      [6, 'clove', 'Ail', 'Garlic'], [null, '', 'Ras-el-hanout', 'Ras el hanout', true], [3, 'tbsp', 'Huile d’olive', 'Olive oil']],
-    steps: [['Préchauffe le four à 200 °C. Écrase l’ail et mélange-le à l’huile et au ras-el-hanout.', 'Heat the oven to 200 °C. Crush the garlic and mix with the oil and ras el hanout.'],
-      ['Badigeonne le poulet, glisse un citron confit coupé en quatre à l’intérieur.', 'Brush the chicken and put a quartered preserved lemon inside.'],
-      ['Enfourne 1 h 10, en arrosant toutes les 20 minutes.', 'Roast for 1 h 10, basting every 20 minutes.', 70],
-      ['Ajoute les olives et le second citron 15 minutes avant la fin.', 'Add the olives and second lemon 15 minutes before the end.'],
-      ['Laisse reposer 10 minutes avant de découper.', 'Rest for 10 minutes before carving.', 10]],
-    caption: ['Le poulet du dimanche version soleil 🍋 citrons confits, olives, ail en chemise et ras-el-hanout', 'Sunny Sunday roast chicken 🍋 preserved lemons, olives, garlic and ras el hanout'], hashtags: ['poulet', 'sundayroast'] },
-
-  { id: 'DmGnocchi04', owner: 'lacuisinedejules', ago: 60, status: 'ready',
-    title: ['Gnocchis poêlés, beurre noisette et sauge', 'Pan-fried gnocchi, brown butter and sage'],
-    course: 'main', cuisine: ['Italienne', 'Italian'], diet: ['vegetarian'], season: ['autumn', 'winter'], level: 'easy',
-    prep: 5, cook: 15, servings: 2, art: ['#8C6A4C', '#E8C88F', '#5E7D3D'],
-    ings: [[500, 'g', 'Gnocchis', 'Gnocchi'], [50, 'g', 'Beurre', 'Butter'], [12, '', 'Feuilles de sauge', 'Sage leaves', false, 'sauge', 'sage'], [40, 'g', 'Parmesan', 'Parmesan'], [1, '', 'Citron', 'Lemon']],
-    steps: [['Fais dorer les gnocchis 8 min à la poêle, sans les cuire avant.', 'Fry the gnocchi for 8 min without boiling them first.', 8],
-      ['Ajoute le beurre et la sauge, laisse mousser jusqu’à ce que le beurre sente la noisette.', 'Add the butter and sage, let it foam until it smells nutty.'],
-      ['Hors du feu : zeste de citron et parmesan râpé.', 'Off the heat: lemon zest and grated parmesan.']],
-    caption: ['Les gnocchis, c’est à la poêle et pas dans l’eau 🔥', 'Gnocchi belong in the pan, not in water 🔥'], hashtags: ['gnocchi', 'quickdinner'] },
-
-  { id: 'DmCookie05x', owner: 'sucre.et.sel', ago: 90, status: 'tested', rating: 4, redo: true,
-    note: ['Un peu moins de sucre, et 10 min au four pile.', 'A bit less sugar, and exactly 10 min in the oven.'],
-    title: ['Cookies au beurre noisette et fleur de sel', 'Brown butter cookies with sea salt'],
-    course: 'dessert', cuisine: ['Américaine', 'American'], diet: ['vegetarian'], season: [], level: 'medium',
-    prep: 15, cook: 12, servings: 12, art: ['#E9DCC8', '#C99466', '#7A5236'],
-    ings: [[115, 'g', 'Beurre', 'Butter'], [150, 'g', 'Sucre roux', 'Brown sugar'], [1, '', 'Œuf', 'Egg'], [180, 'g', 'Farine', 'Flour'],
-      [1, 'tsp', 'Levure chimique', 'Baking powder'], [150, 'g', 'Chocolat noir', 'Dark chocolate'], [1, 'pinch', 'Fleur de sel', 'Sea salt flakes']],
-    steps: [['Fais roussir le beurre jusqu’à couleur noisette, laisse tiédir.', 'Brown the butter until nutty, let it cool slightly.'],
-      ['Mélange avec le sucre puis l’œuf, ajoute farine, levure et chocolat haché.', 'Mix with the sugar then the egg, add the flour, baking powder and chopped chocolate.'],
-      ['Laisse la pâte 30 min au frais.', 'Chill the dough for 30 min.', 30],
-      ['Forme 12 boules, enfourne 11 min à 180 °C, parsème de fleur de sel.', 'Shape 12 balls, bake for 11 min at 180 °C, sprinkle with salt.', 11]],
-    caption: ['LE cookie. Beurre noisette obligatoire.', 'THE cookie. Brown butter is a must.'], hashtags: ['cookies', 'baking'] },
-
-  { id: 'DmCurry06vv', owner: 'wok.and.roll.fr', ago: 3, status: 'ready',
-    title: ['Curry vert de crevettes, riz jasmin', 'Green shrimp curry with jasmine rice'],
-    course: 'main', cuisine: ['Thaïe', 'Thai'], diet: ['glutenfree', 'dairyfree'], season: ['summer'], level: 'easy',
-    prep: 10, cook: 20, servings: 4, art: ['#4E6B7A', '#9DBB6A', '#F2B15A'],
-    ings: [[400, 'g', 'Crevettes décortiquées', 'Peeled prawns', false, 'crevettes', 'prawns'], [2, 'tbsp', 'Pâte de curry vert', 'Green curry paste'], [40, 'cl', 'Lait de coco', 'Coconut milk'],
-      [1, '', 'Courgette', 'Courgette'], [1, 'tbsp', 'Sauce poisson', 'Fish sauce'], [1, '', 'Citron vert', 'Lime'], [300, 'g', 'Riz jasmin', 'Jasmine rice'], [1, 'bunch', 'Basilic thaï', 'Thai basil']],
-    steps: [['Lance la cuisson du riz.', 'Start cooking the rice.', 12],
-      ['Fais revenir la pâte de curry 1 min, ajoute le lait de coco.', 'Fry the curry paste for 1 min, add the coconut milk.'],
-      ['Ajoute la courgette en dés, 5 min, puis les crevettes 3 min.', 'Add the diced courgette for 5 min, then the prawns for 3 min.', 5],
-      ['Assaisonne avec sauce poisson et citron vert, termine avec le basilic.', 'Season with fish sauce and lime, finish with basil.']],
-    caption: ['Curry vert en 30 min chrono 🌿', 'Green curry in 30 minutes flat 🌿'], hashtags: ['thaifood', 'curry'] },
-
-  { id: 'DmShaksh07', owner: 'brunch.club.paris', ago: 8, status: 'todo', verdict: 'comment_to_receive',
-    title: ['Shakshuka aux poivrons grillés', 'Shakshuka with roasted peppers'],
-    course: 'breakfast', cuisine: ['Moyen-Orient', 'Middle Eastern'], diet: ['vegetarian'], season: [], level: null,
-    prep: null, cook: null, servings: null, art: null, ings: [], steps: [],
-    caption: ['Le brunch qui fait l’unanimité 🍳 Commente RECETTE et je t’envoie tout en message !', 'The brunch everyone loves 🍳 Comment RECIPE and I’ll send you everything by message!'], hashtags: ['brunch', 'shakshuka'] },
-
-  { id: 'DmTart08zz', owner: 'minute.papillote', ago: 15, status: 'todo', verdict: 'video_only',
-    title: ['Tarte fine courgette, ricotta et citron', 'Courgette, ricotta and lemon tart'],
-    course: 'main', cuisine: ['Française', 'French'], diet: ['vegetarian'], season: ['summer'], level: 'easy',
-    prep: null, cook: null, servings: null, art: null,
-    ings: [[null, '', 'Pâte feuilletée', 'Puff pastry', true], [null, '', 'Courgette', 'Courgette', true], [null, '', 'Ricotta', 'Ricotta', true], [null, '', 'Citron', 'Lemon', true]],
-    steps: [],
-    caption: ['Pâte feuilletée, courgette, ricotta, citron. Tout est dans la vidéo 👆', 'Puff pastry, courgette, ricotta, lemon. It’s all in the video 👆'], hashtags: ['tarte', 'veggie'] },
-
-  { id: 'DmFritta09', owner: 'minute.papillote', ago: 33, status: 'tested', rating: 4,
-    title: ['Frittata courgette, feta et menthe', 'Courgette, feta and mint frittata'],
-    course: 'main', cuisine: ['Italienne', 'Italian'], diet: ['vegetarian', 'glutenfree'], season: ['summer'], level: 'easy',
-    prep: 10, cook: 15, servings: 4, art: ['#6F8A5B', '#F0D98A', '#E9E2D0'],
-    ings: [[6, '', 'Œufs', 'Eggs'], [2, '', 'Courgettes', 'Courgettes'], [150, 'g', 'Feta', 'Feta'], [1, 'bunch', 'Menthe', 'Mint'], [1, 'tbsp', 'Huile d’olive', 'Olive oil']],
-    steps: [['Râpe les courgettes et fais-les revenir 5 min.', 'Grate the courgettes and fry them for 5 min.', 5],
-      ['Bats les œufs avec la menthe ciselée, verse sur les courgettes, émiette la feta.', 'Beat the eggs with chopped mint, pour over the courgettes, crumble in the feta.'],
-      ['Cuis 10 min à feu doux, couvert.', 'Cook covered for 10 min on low heat.', 10]],
-    caption: ['Frittata express du soir', 'Quick weeknight frittata'], hashtags: ['frittata'] },
-
-  { id: 'DmFritter10', owner: 'lacuisinedejules', ago: 50, status: 'ready',
-    title: ['Galettes de courgette à la feta', 'Courgette and feta fritters'],
-    course: 'appetizer', cuisine: ['Grecque', 'Greek'], diet: ['vegetarian'], season: ['summer'], level: 'easy',
-    prep: 15, cook: 10, servings: 4, art: null,
-    ings: [[2, '', 'Courgettes', 'Courgettes'], [100, 'g', 'Feta', 'Feta'], [2, '', 'Œufs', 'Eggs'], [60, 'g', 'Farine de pois chiche', 'Chickpea flour'], [1, 'bunch', 'Aneth', 'Dill']],
-    steps: [['Râpe les courgettes, sale-les et presse-les dans un torchon.', 'Grate the courgettes, salt and squeeze them in a tea towel.'],
-      ['Mélange avec la feta, les œufs, la farine et l’aneth.', 'Mix with the feta, eggs, flour and dill.'],
-      ['Fais dorer des petites galettes 3 min de chaque côté.', 'Fry small fritters for 3 min on each side.', 3]],
-    caption: ['Galettes croustillantes pour l’apéro', 'Crispy fritters for drinks'], hashtags: ['apero'] },
-
-  { id: 'DmOrzo11qq', owner: 'pates.du.soir', ago: 20, status: 'ready',
-    title: ['Orzo crémeux courgette et citron', 'Creamy lemon courgette orzo'],
-    course: 'main', cuisine: ['Italienne', 'Italian'], diet: ['vegetarian'], season: ['spring', 'summer'], level: 'easy',
-    prep: 5, cook: 20, servings: 2, art: ['#E9DCC8', '#F2DE9A', '#6F8A5B'],
-    ings: [[200, 'g', 'Orzo', 'Orzo'], [1, '', 'Courgette', 'Courgette'], [60, 'cl', 'Bouillon de légumes', 'Vegetable stock'], [40, 'g', 'Parmesan', 'Parmesan'], [1, '', 'Citron', 'Lemon']],
-    steps: [['Fais revenir la courgette en dés 3 min.', 'Fry the diced courgette for 3 min.', 3],
-      ['Ajoute l’orzo et le bouillon petit à petit, comme un risotto, 15 min.', 'Add the orzo and stock little by little, like a risotto, for 15 min.', 15],
-      ['Termine avec parmesan, zeste et jus de citron.', 'Finish with parmesan, lemon zest and juice.']],
-    caption: ['Un orzo comme un risotto mais en 20 min', 'Orzo like a risotto, in 20 min'], hashtags: ['orzo', 'pasta'] },
-
-  { id: 'DmPancak12', owner: 'matin.healthy', ago: 70, status: 'tested', rating: 3,
-    note: ['Trop compacts : ajouter une pincée de levure.', 'Too dense: add a pinch of baking powder.'],
-    title: ['Pancakes banane-avoine (3 ingrédients)', '3-ingredient banana oat pancakes'],
-    course: 'breakfast', cuisine: ['Américaine', 'American'], diet: ['vegetarian', 'glutenfree'], season: [], level: 'easy',
-    prep: 5, cook: 10, servings: 2, art: null,
-    ings: [[2, '', 'Bananes mûres', 'Ripe bananas', false, 'banane', 'banana'], [2, '', 'Œufs', 'Eggs'], [80, 'g', 'Flocons d’avoine', 'Rolled oats']],
-    steps: [['Mixe tout ensemble.', 'Blend everything together.'], ['Cuis des petits pancakes 2 min de chaque côté.', 'Cook small pancakes for 2 min on each side.', 2]],
-    caption: ['3 ingrédients, 0 sucre ajouté', '3 ingredients, no added sugar'], hashtags: ['breakfast'] },
-
-  { id: 'DmGranol13', owner: 'matin.healthy', ago: 100, status: 'ready',
-    title: ['Granola maison au sirop d’érable', 'Homemade maple granola'],
-    course: 'breakfast', cuisine: ['Américaine', 'American'], diet: ['vegan'], season: [], level: 'easy',
-    prep: 10, cook: 25, servings: 8, art: ['#D9B48A', '#B07A44', '#7A5236'],
-    ings: [[300, 'g', 'Flocons d’avoine', 'Rolled oats'], [100, 'g', 'Amandes', 'Almonds'], [50, 'g', 'Graines de courge', 'Pumpkin seeds'], [6, 'tbsp', 'Sirop d’érable', 'Maple syrup'], [4, 'tbsp', 'Huile de coco', 'Coconut oil']],
-    steps: [['Mélange tous les ingrédients.', 'Mix all the ingredients.'], ['Étale sur une plaque, enfourne 25 min à 160 °C en remuant à mi-cuisson.', 'Spread on a tray, bake for 25 min at 160 °C, stirring halfway.', 25], ['Laisse refroidir complètement avant de mettre en bocal.', 'Let it cool completely before putting it in a jar.']],
-    caption: ['Le granola qui croustille vraiment', 'Granola that actually stays crunchy'], hashtags: ['granola'] },
-
-  { id: 'DmHoumou14', owner: 'apero.dinatoire', ago: 45, status: 'ready',
-    title: ['Houmous de betterave', 'Beetroot hummus'],
-    course: 'appetizer', cuisine: ['Libanaise', 'Lebanese'], diet: ['vegan', 'glutenfree'], season: ['autumn', 'winter'], level: 'easy',
-    prep: 10, cook: 0, servings: 6, art: ['#8E2F4F', '#C4466E', '#E9E2D0'],
-    ings: [[400, 'g', 'Pois chiches cuits', 'Cooked chickpeas'], [1, '', 'Betterave cuite', 'Cooked beetroot'], [2, 'tbsp', 'Tahini', 'Tahini'], [1, '', 'Citron', 'Lemon'], [1, 'clove', 'Ail', 'Garlic']],
-    steps: [['Mixe tout avec un peu d’eau jusqu’à ce que ce soit lisse.', 'Blend everything with a little water until smooth.'], ['Sers avec un filet d’huile et des graines de sésame.', 'Serve with a drizzle of oil and sesame seeds.']],
-    caption: ['Le houmous le plus rose de l’apéro', 'The pinkest hummus at the party'], hashtags: ['houmous'] },
-
-  { id: 'DmSardin15', owner: 'apero.dinatoire', ago: 30, status: 'ready',
-    title: ['Rillettes de sardines au citron', 'Lemony sardine spread'],
-    course: 'appetizer', cuisine: ['Française', 'French'], diet: ['glutenfree'], season: [], level: 'easy',
-    prep: 10, cook: 0, servings: 4, art: null,
-    ings: [[2, 'can', 'Sardines à l’huile', 'Sardines in oil', false, 'sardines', 'sardines'], [100, 'g', 'Fromage frais', 'Cream cheese'], [1, '', 'Citron', 'Lemon'], [1, '', 'Échalote', 'Shallot'], [1, 'bunch', 'Ciboulette', 'Chives']],
-    steps: [['Égoutte les sardines et retire l’arête centrale.', 'Drain the sardines and remove the backbone.'], ['Écrase-les avec le fromage frais, l’échalote, le zeste et le jus de citron, la ciboulette.', 'Mash with the cream cheese, shallot, lemon zest and juice, and chives.']],
-    caption: ['5 min, 2 boîtes de sardines', '5 minutes, 2 cans of sardines'], hashtags: ['apero'] },
-
-  { id: 'DmLemona16', owner: 'verres.et.glacons', ago: 120, status: 'ready',
-    title: ['Limonade gingembre et citron vert', 'Ginger lime lemonade'],
-    course: 'drink', cuisine: [], diet: ['vegan', 'glutenfree'], season: ['summer'], level: 'easy',
-    prep: 10, cook: 0, servings: 4, art: null,
-    ings: [[4, '', 'Citrons verts', 'Limes'], [4, 'cm', 'Gingembre frais', 'Fresh ginger'], [4, 'tbsp', 'Sirop d’agave', 'Agave syrup'], [1, 'l', 'Eau pétillante', 'Sparkling water'], [1, 'bunch', 'Menthe', 'Mint']],
-    steps: [['Râpe le gingembre et presse les citrons verts.', 'Grate the ginger and squeeze the limes.'], ['Mélange avec le sirop, ajoute l’eau pétillante, la menthe et des glaçons.', 'Mix with the syrup, add the sparkling water, mint and ice.']],
-    caption: ['La boisson de l’été', 'The drink of the summer'], hashtags: ['mocktail'] },
-
-  { id: 'DmChaiLa17', owner: 'verres.et.glacons', ago: 5, status: 'todo', verdict: 'partial',
-    title: ['Chai latte maison', 'Homemade chai latte'],
-    course: 'drink', cuisine: ['Indienne', 'Indian'], diet: ['vegetarian', 'glutenfree'], season: ['autumn', 'winter'], level: 'easy',
-    prep: 5, cook: 10, servings: 2, art: null,
-    ings: [[50, 'cl', 'Lait', 'Milk'], [2, '', 'Sachets de thé noir', 'Black tea bags', false, 'the noir', 'black tea'], [null, '', 'Cannelle', 'Cinnamon', true], [null, '', 'Cardamome', 'Cardamom', true], [null, 'cm', 'Gingembre frais', 'Fresh ginger', true], [2, 'tsp', 'Miel', 'Honey']],
-    steps: [['Fais chauffer le lait avec les épices 10 min sans bouillir.', 'Heat the milk with the spices for 10 min without boiling.', 10], ['Ajoute le thé 3 min, filtre et sucre au miel.', 'Add the tea for 3 min, strain and sweeten with honey.', 3]],
-    caption: ['Mon chai du matin : lait, thé noir, épices au feeling, miel', 'My morning chai: milk, black tea, spices by feel, honey'], hashtags: ['chai'] },
-
-  { id: 'DmTirami18', owner: 'sucre.et.sel', ago: 140, status: 'tested', rating: 5, redo: true,
-    title: ['Tiramisu aux spéculoos', 'Speculoos tiramisu'],
-    course: 'dessert', cuisine: ['Italienne', 'Italian'], diet: ['vegetarian'], season: ['winter'], level: 'medium',
-    prep: 20, cook: 0, servings: 6, art: ['#7A5236', '#E9DCC8', '#C99466'],
-    ings: [[250, 'g', 'Mascarpone', 'Mascarpone'], [3, '', 'Œufs', 'Eggs'], [80, 'g', 'Sucre', 'Sugar'], [200, 'g', 'Spéculoos', 'Speculoos biscuits'], [25, 'cl', 'Café fort', 'Strong coffee']],
-    steps: [['Sépare les blancs des jaunes. Fouette les jaunes avec le sucre puis le mascarpone.', 'Separate the eggs. Whisk the yolks with the sugar, then the mascarpone.'],
-      ['Monte les blancs en neige et incorpore-les délicatement.', 'Whisk the whites to stiff peaks and fold them in.'],
-      ['Alterne biscuits trempés dans le café et crème.', 'Layer coffee-dipped biscuits and cream.'], ['Laisse au frais au moins 4 h.', 'Chill for at least 4 hours.']],
-    caption: ['Le tiramisu des fêtes', 'The holiday tiramisu'], hashtags: ['tiramisu'] },
-
-  { id: 'DmLentSa19', owner: 'epices.et.riz', ago: 65, status: 'ready',
-    title: ['Salade de lentilles, feta et grenade', 'Lentil salad with feta and pomegranate'],
-    course: 'starter', cuisine: ['Méditerranéenne', 'Mediterranean'], diet: ['vegetarian', 'glutenfree'], season: ['autumn', 'winter'], level: 'easy',
-    prep: 15, cook: 20, servings: 4, art: null,
-    ings: [[200, 'g', 'Lentilles vertes', 'Green lentils'], [150, 'g', 'Feta', 'Feta'], [1, '', 'Grenade', 'Pomegranate'], [1, '', 'Oignon rouge', 'Red onion'], [1, 'bunch', 'Persil plat', 'Flat-leaf parsley'], [3, 'tbsp', 'Huile d’olive', 'Olive oil']],
-    steps: [['Cuis les lentilles 20 min dans l’eau non salée.', 'Cook the lentils in unsalted water for 20 min.', 20], ['Mélange avec l’oignon émincé, le persil, la feta et les grains de grenade.', 'Mix with the sliced onion, parsley, feta and pomegranate seeds.'], ['Assaisonne avec l’huile, du sel et du citron.', 'Dress with the oil, salt and lemon.']],
-    caption: ['Salade de lentilles qui change tout', 'The lentil salad that changes everything'], hashtags: ['salade'] },
-
-  { id: 'DmFriedR20', owner: 'wok.and.roll.fr', ago: 1, status: 'todo', verdict: 'video_only',
-    title: ['Riz frit à l’ananas', 'Pineapple fried rice'],
-    course: 'main', cuisine: ['Thaïe', 'Thai'], diet: [], season: [], level: null,
-    prep: null, cook: null, servings: null, art: null, ings: [], steps: [],
-    caption: ['Ça, c’est le riz frit des vacances 🍍 (recette en vidéo)', 'This is holiday fried rice 🍍 (recipe in the video)'], hashtags: ['friedrice'] },
+const DEMO_DATA = [
+  { art: 'crumble', category: 'dessert', rating: 5, servings: 6, prepMin: 15, cookMin: 35, temp: 180, days: 3,
+    fr: { title: 'Crumble pommes-poires', tags: ['automne', 'famille'],
+      ingredients: '4 pommes\n2 poires\n1 c. à café de cannelle\nPour la pâte :\n150 g de farine\n100 g de sucre roux\n100 g de beurre froid\n1 pincée de sel',
+      steps: 'Préchauffer le four. Éplucher les fruits, les couper en dés et les répartir dans un plat beurré. Saupoudrer de cannelle.\nDans un saladier, sabler du bout des doigts la farine, le sucre, le sel et le beurre coupé en dés, jusqu\'à obtenir de grosses miettes.\nParsemer sur les fruits sans tasser et enfourner jusqu\'à ce que le dessus soit bien doré.',
+      notes: 'Doubler la cannelle. Meilleur avec des Boskoop, et encore tiède avec une boule de glace vanille.' },
+    en: { title: 'Apple and pear crumble', tags: ['autumn', 'family'],
+      ingredients: '4 apples\n2 pears\n1 tsp cinnamon\nFor the topping:\n150 g flour\n100 g brown sugar\n100 g cold butter\n1 pinch of salt',
+      steps: 'Preheat the oven. Peel and dice the fruit and spread it in a buttered dish. Sprinkle with cinnamon.\nIn a bowl, rub the flour, sugar, salt and diced butter together with your fingertips until you get large crumbs.\nScatter over the fruit without pressing down and bake until the top is golden.',
+      notes: 'Double the cinnamon. Best with Bramley apples, still warm with a scoop of vanilla ice cream.' } },
+  { art: 'soup', category: 'entree', rating: 4, servings: 4, prepMin: 15, cookMin: 25, temp: null, days: 8,
+    fr: { title: 'Velouté de potimarron', tags: ['automne', 'rapide'],
+      ingredients: '1 potimarron (environ 1 kg)\n1 oignon\n2 pommes de terre\n75 cl de bouillon de légumes\n20 cl de crème liquide\nSel, poivre, muscade',
+      steps: 'Laver le potimarron (inutile de l\'éplucher), retirer les graines et le couper en morceaux.\nFaire revenir l\'oignon émincé dans une cocotte, ajouter le potimarron et les pommes de terre en cubes.\nCouvrir de bouillon et cuire à feu moyen jusqu\'à ce que tout soit tendre.\nMixer avec la crème, assaisonner et râper un peu de muscade.',
+      notes: 'Quelques graines de courge grillées sur le dessus, et un filet d\'huile de noisette.' },
+    en: { title: 'Red kuri squash soup', tags: ['autumn', 'quick'],
+      ingredients: '1 red kuri squash (about 1 kg)\n1 onion\n2 potatoes\n75 cl vegetable stock\n20 cl single cream\nSalt, pepper, nutmeg',
+      steps: 'Wash the squash (no need to peel it), remove the seeds and cut it into chunks.\nSoften the sliced onion in a casserole, then add the squash and diced potatoes.\nCover with stock and simmer over medium heat until everything is tender.\nBlend with the cream, season and grate over a little nutmeg.',
+      notes: 'Toasted pumpkin seeds on top and a drizzle of hazelnut oil.' } },
+  { art: 'risotto', category: 'plat', rating: 5, servings: 4, prepMin: 10, cookMin: 25, temp: null, days: 12,
+    fr: { title: 'Risotto aux champignons', tags: ['hiver', 'végétarien'],
+      ingredients: '300 g de riz arborio\n400 g de champignons de Paris\n1 échalote\n10 cl de vin blanc\n1 L de bouillon chaud\n50 g de parmesan râpé\n30 g de beurre',
+      steps: 'Faire dorer les champignons émincés à la poêle, réserver.\nFaire suer l\'échalote dans un peu de beurre, ajouter le riz et le nacrer 2 minutes.\nDéglacer au vin blanc, puis ajouter le bouillon louche par louche en remuant, en attendant qu\'il soit absorbé.\nHors du feu, ajouter les champignons, le parmesan et le reste du beurre. Couvrir 2 minutes avant de servir.',
+      notes: 'Le bouillon doit rester très chaud. Un peu de persil plat à la fin.' },
+    en: { title: 'Mushroom risotto', tags: ['winter', 'vegetarian'],
+      ingredients: '300 g arborio rice\n400 g button mushrooms\n1 shallot\n10 cl white wine\n1 L hot stock\n50 g grated parmesan\n30 g butter',
+      steps: 'Brown the sliced mushrooms in a pan and set aside.\nSoften the shallot in a little butter, add the rice and toast it for 2 minutes.\nDeglaze with the wine, then add the stock one ladle at a time, stirring until each is absorbed.\nOff the heat, stir in the mushrooms, parmesan and remaining butter. Cover for 2 minutes before serving.',
+      notes: 'Keep the stock very hot. A little flat-leaf parsley at the end.' } },
+  { art: 'gratin', category: 'plat', rating: 4, servings: 6, prepMin: 20, cookMin: 75, temp: 160, days: 20,
+    fr: { title: 'Gratin dauphinois', tags: ['hiver', 'famille'],
+      ingredients: '1,2 kg de pommes de terre\n50 cl de lait entier\n25 cl de crème liquide\n1 gousse d\'ail\n20 g de beurre\nSel, poivre, muscade',
+      steps: 'Éplucher les pommes de terre et les couper en fines rondelles, sans les laver.\nPorter le lait et la crème à frémissement avec l\'ail écrasé, saler, poivrer, ajouter la muscade.\nY cuire les rondelles 10 minutes en remuant délicatement.\nVerser dans un plat beurré et enfourner jusqu\'à ce que le dessus soit doré et le couteau entre sans résistance.',
+      notes: 'Ne pas rincer les pommes de terre : c\'est l\'amidon qui fait le moelleux.' },
+    en: { title: 'Gratin dauphinois', tags: ['winter', 'family'],
+      ingredients: '1.2 kg potatoes\n50 cl whole milk\n25 cl single cream\n1 garlic clove\n20 g butter\nSalt, pepper, nutmeg',
+      steps: 'Peel the potatoes and slice them thinly, without rinsing.\nBring the milk and cream to a simmer with the crushed garlic; season with salt, pepper and nutmeg.\nCook the slices in it for 10 minutes, stirring gently.\nPour into a buttered dish and bake until golden and a knife goes in easily.',
+      notes: 'Don\'t rinse the potatoes: the starch is what makes it creamy.' } },
+  { art: 'choco', category: 'dessert', rating: 5, servings: 6, prepMin: 10, cookMin: 12, temp: 200, days: 26,
+    fr: { title: 'Fondant au chocolat', tags: ['rapide', 'chocolat'],
+      ingredients: '200 g de chocolat noir\n125 g de beurre\n100 g de sucre\n3 œufs\n50 g de farine',
+      steps: 'Faire fondre le chocolat et le beurre au bain-marie.\nFouetter les œufs avec le sucre, ajouter le chocolat fondu puis la farine.\nVerser dans des ramequins beurrés et enfourner : le centre doit rester tremblotant.',
+      notes: 'Se prépare la veille : garder les ramequins au frais et ajouter 2 minutes de cuisson.' },
+    en: { title: 'Chocolate fondant', tags: ['quick', 'chocolate'],
+      ingredients: '200 g dark chocolate\n125 g butter\n100 g sugar\n3 eggs\n50 g flour',
+      steps: 'Melt the chocolate and butter over a pan of simmering water.\nWhisk the eggs with the sugar, add the melted chocolate, then the flour.\nPour into buttered ramekins and bake: the centre should still wobble.',
+      notes: 'Can be made the day before: keep the ramekins in the fridge and add 2 minutes of baking.' } },
+  { art: 'tabbouleh', category: 'entree', rating: 3, servings: 4, prepMin: 25, cookMin: null, temp: null, days: 40,
+    fr: { title: 'Taboulé libanais', tags: ['été', 'végétarien'],
+      ingredients: '3 bottes de persil plat\n1 botte de menthe\n50 g de boulgour fin\n4 tomates\n1 oignon nouveau\n2 citrons\n6 c. à soupe d\'huile d\'olive',
+      steps: 'Faire tremper le boulgour dans le jus des citrons 15 minutes.\nCiseler finement le persil et la menthe, couper les tomates en petits dés et émincer l\'oignon.\nMélanger le tout avec l\'huile d\'olive, saler et servir bien frais.',
+      notes: 'Beaucoup plus d\'herbes que de boulgour : c\'est une salade de persil.' },
+    en: { title: 'Lebanese tabbouleh', tags: ['summer', 'vegetarian'],
+      ingredients: '3 bunches flat-leaf parsley\n1 bunch mint\n50 g fine bulgur\n4 tomatoes\n1 spring onion\n2 lemons\n6 tbsp olive oil',
+      steps: 'Soak the bulgur in the lemon juice for 15 minutes.\nFinely chop the parsley and mint, dice the tomatoes and slice the onion.\nMix everything with the olive oil, season with salt and serve well chilled.',
+      notes: 'Far more herbs than bulgur: it\'s a parsley salad.' } },
+  { art: 'tarte', category: 'dessert', rating: 4, servings: 8, prepMin: 40, cookMin: 25, temp: 170, days: 55,
+    fr: { title: 'Tarte au citron', tags: ['été'],
+      ingredients: '1 pâte sablée\n3 citrons non traités\n3 œufs\n120 g de sucre\n80 g de beurre',
+      steps: 'Cuire la pâte à blanc, couverte de papier cuisson et de légumes secs.\nChauffer le zeste et le jus des citrons avec le sucre et les œufs en fouettant jusqu\'à épaississement.\nHors du feu, incorporer le beurre en morceaux, verser sur le fond de tarte et laisser prendre au frais.',
+      notes: 'À faire la veille. Une meringue italienne si j\'ai le courage.' },
+    en: { title: 'Lemon tart', tags: ['summer'],
+      ingredients: '1 sweet shortcrust pastry\n3 unwaxed lemons\n3 eggs\n120 g sugar\n80 g butter',
+      steps: 'Blind-bake the pastry, covered with baking paper and baking beans.\nHeat the lemon zest and juice with the sugar and eggs, whisking until thick.\nOff the heat, whisk in the butter, pour into the tart case and chill until set.',
+      notes: 'Make it the day before. Italian meringue if I feel brave.' } },
+  { art: 'quiche', category: 'plat', rating: 4, servings: 6, prepMin: 15, cookMin: 35, temp: 180, days: 70,
+    fr: { title: 'Quiche poireaux et chèvre', tags: ['rapide', 'végétarien'],
+      ingredients: '1 pâte brisée\n3 poireaux\n150 g de chèvre frais\n3 œufs\n20 cl de crème\n10 cl de lait',
+      steps: 'Émincer les poireaux et les faire fondre 15 minutes à la poêle avec un peu de beurre.\nBattre les œufs avec la crème et le lait, saler, poivrer.\nGarnir la pâte de poireaux et de chèvre émietté, verser l\'appareil et enfourner.',
+      notes: 'Ajouter des noix concassées sur le dessus.' },
+    en: { title: 'Leek and goat\'s cheese quiche', tags: ['quick', 'vegetarian'],
+      ingredients: '1 shortcrust pastry\n3 leeks\n150 g soft goat\'s cheese\n3 eggs\n20 cl cream\n10 cl milk',
+      steps: 'Slice the leeks and soften them in a pan with a little butter for 15 minutes.\nBeat the eggs with the cream and milk; season.\nFill the pastry with the leeks and crumbled cheese, pour over the egg mixture and bake.',
+      notes: 'Add crushed walnuts on top.' } },
 ];
 
 function demoRecipes() {
-  const L = pair => (Array.isArray(pair) ? pair[currentLang === 'en' ? 1 : 0] : pair) ?? '';
-  const now = Date.now(), DAY = 86400000;
-  return DEMO_RECIPES.map(d => {
-    const ingredients = d.ings.map(([qty, unit, fr, en, uncertain, cfr, cen]) => {
-      const name = currentLang === 'en' ? en : fr;
-      const canonical = norm((currentLang === 'en' ? cen : cfr) || name);
-      return { name, canonical, qty, unit, uncertain: !!uncertain };
-    });
-    const steps = d.steps.map(([fr, en, timerMin]) => ({ text: currentLang === 'en' ? en : fr, timerMin: timerMin || null }));
-    const uncertain = ingredients.filter(i => i.uncertain).map(i => 'ingredient:' + i.canonical);
-    return {
-      id: d.id, url: igUrl('reel', d.id), kind: 'reel',
-      owner: { username: d.owner, name: '' }, caption: L(d.caption), hashtags: d.hashtags || [],
-      source: 'export', importedAt: now - d.ago * DAY, updatedAt: now - d.ago * DAY,
-      status: d.status, rating: d.rating || null, redo: !!d.redo, note: L(d.note),
-      title: L(d.title), photo: d.art ? 'art:' + d.art.join(',') : null,
-      servings: d.servings, prepMin: d.prep, cookMin: d.cook,
-      ingredients, steps,
-      tags: { course: d.course, cuisine: L(d.cuisine), diet: d.diet, season: d.season, difficulty: d.level },
-      extraction: { model: 'demo', at: now - d.ago * DAY, verdict: d.verdict || 'complete', uncertain },
-    };
+  const lang = currentLang();
+  return DEMO_DATA.map((d, i) => {
+    const pid = `demo-photo-${i}`;
+    const photo = demoPhoto(d.art);
+    Store.photoCache.set(pid, photo);
+    const at = Date.now() - d.days * 86400000;
+    const { art, days, fr, en, ...rest } = d;
+    return { id: `demo-${i}`, ...rest, ...(lang === 'en' ? en : fr), photoIds: [pid], thumb: photo, createdAt: at, updatedAt: at };
   });
 }
