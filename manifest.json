@@ -1,7 +1,7 @@
 {
   "name": "My Recipe Book",
   "short_name": "Recipe Book",
-  "description": "Mon carnet de recettes : photos, notes, astuces et équivalences sans balance",
+  "description": "My recipe book: photos, ratings, tips and measuring-jug amounts without scales",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

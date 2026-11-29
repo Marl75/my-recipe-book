@@ -3,7 +3,7 @@
 // et le choix fait dans le menu est gardé sur l'appareil.
 const STRINGS = {
   fr: {
-    appName: 'My Recipe Book',
+    appName: 'Mon carnet de recettes', homeName: 'Mes recettes',
     loading: 'Ouverture du carnet…',
     tryDemo: 'Essayer sans compte (démo)',
     otherLang: 'English',
@@ -71,7 +71,7 @@ const STRINGS = {
     ok: 'Compris',
   },
   en: {
-    appName: 'My Recipe Book',
+    appName: 'My Recipe Book', homeName: 'Recipe Book',
     loading: 'Opening your recipe book…',
     tryDemo: 'Try it without an account (demo)',
     otherLang: 'Français',
@@ -164,6 +164,12 @@ function toggleLang() {
 }
 
 function applyI18n() {
-  document.documentElement.lang = currentLang();
+  const lang = currentLang();
+  document.documentElement.lang = lang;
   document.title = t('appName');
+  // Nom sous l'icône quand on installe l'appli : lu par Safari (meta) et par Android (manifest)
+  const meta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if (meta) meta.content = t('homeName');
+  const manifest = document.querySelector('link[rel="manifest"]');
+  if (manifest) manifest.href = lang === 'fr' ? 'manifest.fr.json' : 'manifest.json';
 }
