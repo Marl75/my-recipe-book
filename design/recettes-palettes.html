@@ -1,0 +1,358 @@
+<title>Sauge et terre cuite</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Layout: one band per palette (text on the left, list + recipe phones on the right), stacked */
+:root{
+  --bg:#f2f1ec; --surface:#fff; --fg:#1f231f; --dim:#5d635d; --line:#d9dbd3; --accent:#9b4a31;
+  --f-display:'DM Serif Display',Georgia,serif; --f-body:'Inter',-apple-system,system-ui,sans-serif; --f-text:'Newsreader',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141815;--surface:#1c211d;--fg:#eef0ea;--dim:#a3aba4;--line:#2c332d;--accent:#e08a69;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141815;--surface:#1c211d;--fg:#eef0ea;--dim:#a3aba4;--line:#2c332d;--accent:#e08a69;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.1}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.intro{display:flex;flex-direction:column;gap:12px;max-width:70ch}
+.intro p{color:var(--dim)}
+.fixes{margin:0;padding-left:18px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+.pal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:start;padding-top:36px;border-top:1px solid var(--line)}
+.pal-text{display:flex;flex-direction:column;gap:12px;max-width:44ch;min-width:0}
+.pal-text p{color:var(--dim)}
+.swatches{display:flex;gap:6px}
+.swatches i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
+.phones{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.ph-col{display:flex;flex-direction:column}
+.cap{font-size:12px;color:var(--dim);text-align:center;margin-top:8px}
+@media (max-width:860px){.pal{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{width:272px;max-width:100%;height:560px;border-radius:34px;padding:9px;background:#18171b;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.phone.tall{height:740px}
+.screen{height:100%;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--p-bg);color:var(--p-ink);font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.45}
+.photo{position:relative;overflow:hidden;flex:none;border-radius:12px}
+.crumble{background:radial-gradient(circle at 30% 35%,#e8c27a 0 14%,transparent 15%),radial-gradient(circle at 65% 55%,#d9a75a 0 18%,transparent 19%),radial-gradient(circle at 45% 70%,#c98b45 0 12%,transparent 13%),linear-gradient(160deg,#b9773a,#e1b56e 55%,#8f4f26)}
+.soup{background:radial-gradient(circle at 50% 50%,#f0a040 0 38%,#fff6e6 39% 44%,transparent 45%),linear-gradient(135deg,#6b7f5c,#3e4d36)}
+.risotto{background:radial-gradient(circle at 40% 45%,#7a5a3a 0 8%,transparent 9%),radial-gradient(circle at 62% 58%,#6b4d30 0 7%,transparent 8%),radial-gradient(circle at 50% 50%,#efe2c4 0 42%,#ddd 43% 47%,transparent 48%),linear-gradient(135deg,#2f3a44,#4b5966)}
+.tabbouleh{background:radial-gradient(circle at 35% 40%,#d94a3a 0 6%,transparent 7%),radial-gradient(circle at 60% 60%,#d94a3a 0 5%,transparent 6%),radial-gradient(circle at 50% 50%,#7fae4a 0 40%,#f3efe6 41% 46%,transparent 47%),linear-gradient(135deg,#c9b38f,#a8916b)}
+.gratin{background:radial-gradient(circle at 40% 40%,#c9862f 0 10%,transparent 11%),radial-gradient(circle at 60% 60%,#b5701f 0 9%,transparent 10%),linear-gradient(135deg,#e8c47b,#d7a24c)}
+.choco{background:radial-gradient(circle at 50% 50%,#3b2116 0 30%,#5a3322 31% 36%,transparent 37%),linear-gradient(135deg,#d9c7b0,#b89a7a)}
+.star{color:var(--p-accent)}
+
+/* list */
+.screen > *{flex-shrink:0}
+.head{background:var(--p-head);color:var(--p-headink);padding:24px 16px 12px;display:flex;flex-direction:column;gap:2px}
+.head h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin:0;line-height:1.05}
+.head small{opacity:.75;font-size:11px}
+.search{margin-top:8px;padding:7px 10px;border-radius:10px;background:var(--p-panel);border:1px solid var(--p-line);color:var(--p-dim)}
+.chips{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;min-height:max-content}
+.chip{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--p-line);color:var(--p-dim);white-space:nowrap}
+.chip.on{background:var(--p-accent);border-color:var(--p-accent);color:var(--p-onacc);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:0 16px}
+.grid .photo{height:108px}
+.grid b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:14.5px;margin-top:6px;line-height:1.15}
+.grid small{color:var(--p-dim);font-size:10.5px}
+.badge{position:absolute;top:7px;left:7px;font-size:10px;font-weight:600;background:var(--p-badge);color:#fff;padding:1px 8px;border-radius:999px}
+.fab{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--p-accent);color:var(--p-onacc);display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+[data-p="duo"] .c-e{background:#5f8459} [data-p="duo"] .c-p{background:#b5553a} [data-p="duo"] .c-d{background:#b9707b}
+
+/* recipe: title now sits below the photo, never on top of it */
+.hero{height:150px;border-radius:0}
+.ph-date{position:absolute;right:8px;bottom:7px;font-size:10px;color:#fff;background:rgba(0,0,0,.4);padding:1px 7px;border-radius:6px}
+.rbody{padding:12px 16px 16px;display:flex;flex-direction:column;gap:9px}
+.kick{display:flex;justify-content:space-between;align-items:center}
+.badge-in{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--p-soft);color:var(--p-accent)}
+[data-p="duo"] .badge-in.c-d{background:#b9707b;color:#fff}
+.rbody h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:25px;line-height:1.05;margin:0}
+.tags{font-size:11px;color:var(--p-dim);margin-top:-4px}
+.cook{display:flex;align-items:center;gap:9px;background:var(--p-soft);border-radius:12px;padding:8px 10px}
+.cook svg{flex:none;width:21px;height:21px;stroke:var(--p-accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cook > div{flex:1;min-width:0}
+.cook b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.cook small{font-size:10px;color:var(--p-dim);display:block;line-height:1.25}
+.cook .sep{width:1px;align-self:stretch;background:var(--p-line)}
+.h-sc{font-family:'Newsreader',serif;font-variant:small-caps;letter-spacing:.1em;font-size:14.5px;color:var(--p-accent);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--p-line);padding-bottom:3px}
+.serv{display:inline-flex;align-items:center;gap:7px;font-family:'Inter',sans-serif;font-variant:normal;letter-spacing:0;font-size:11px;color:var(--p-ink)}
+.serv .b{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--p-line);font-size:13px;line-height:1}
+.ing2{columns:2;column-gap:14px;font-family:'Newsreader',serif;font-size:13.5px;line-height:1.3;margin:0;padding:0;list-style:none}
+.ing2 li{break-inside:avoid;padding:2px 0}
+.eqi{display:block;font-style:italic;color:var(--p-dim);font-size:11.5px}
+.q{color:var(--p-accent);font-weight:500;font-variant-numeric:tabular-nums}
+.steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;font-family:'Newsreader',serif;font-size:13.5px;line-height:1.38}
+.steps li{display:grid;grid-template-columns:16px 1fr;gap:5px}
+.steps li b{font-family:'DM Serif Display',serif;color:var(--p-accent);font-weight:400;font-size:16px;line-height:1.15}
+.note{font-family:'Newsreader',serif;font-style:italic;font-size:13px;color:var(--p-ink);background:var(--p-panel);border-radius:10px;padding:7px 10px}
+.note b{font-family:'Inter',sans-serif;font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--p-accent);display:block}
+
+.reco{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:780px}
+.reco p,.reco li{color:var(--dim)}
+.reco strong{color:var(--fg)}
+.reco ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></symbol>
+</svg>
+
+<div class="wrap">
+<header class="intro">
+  <span class="eyebrow">Piste 4 · couleurs</span>
+  <h1>Sauge, terre cuite, ou les deux</h1>
+  <p>Cinq palettes avec ce que tu as retenu : grille de deux, titres en DM Serif Display et fiche recette « livre compact ». Le texte des ingrédients et des étapes est en Newsreader, une police de livre plus lisible en petit.</p>
+  <p>Ce qui change sur la fiche recette :</p>
+  <ul class="fixes">
+    <li>Le titre passe sous la photo : il ne chevauche plus rien, même sur deux ou trois lignes.</li>
+    <li>La catégorie et la note sont au-dessus du titre, les tags en dessous.</li>
+    <li>L'encadré cuisson, les quantités et les intertitres prennent la couleur d'accent de la palette.</li>
+    <li>Le commentaire a son propre encadré, « Mes astuces ».</li>
+  </ul>
+</header>
+
+<section class="pal" style="--p-bg:#e6ebe1;--p-panel:#f6f8f3;--p-ink:#1e2a22;--p-dim:#5b685e;--p-line:rgba(30,42,34,.12);--p-accent:#b04a2f;--p-soft:rgba(176,74,47,.10);--p-onacc:#ffffff;--p-badge:rgba(30,42,34,.62);--p-head:transparent;--p-headink:#1e2a22" data-p="sauge">
+  <div class="pal-text">
+    <span class="eyebrow">Palette 1 · Clair</span>
+    <h2>Sauge et tomate</h2>
+    <div class="swatches"><i style="background:#e6ebe1"></i><i style="background:#f6f8f3"></i><i style="background:#1e2a22"></i><i style="background:#b04a2f"></i></div>
+    <p>Fond vert sauge pâle, cartes presque blanches, touches de tomate brûlée sur les notes, les quantités et la catégorie.</p>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone"><div class="screen">
+<div class="head"><h4>Mise en place</h4><small>32 recettes · 5 à tester</small>
+<div class="search">Rechercher une recette, un ingrédient…</div></div>
+<div class="chips"><span class="chip on">Tout</span><span class="chip">Entrées</span><span class="chip">Plats</span><span class="chip">Desserts</span><span class="chip">#automne</span></div>
+<div class="grid"><div class="card"><div class="photo soup"><span class="badge c-e">Entrée</span></div><b>Velouté de potimarron</b><small><span class="star">★</span> 4 · 30 min</small></div><div class="card"><div class="photo risotto"><span class="badge c-p">Plat</span></div><b>Risotto aux champignons</b><small><span class="star">★</span> 5 · 40 min</small></div><div class="card"><div class="photo crumble"><span class="badge c-d">Dessert</span></div><b>Crumble pommes-poires</b><small><span class="star">★</span> 4,5 · 50 min</small></div><div class="card"><div class="photo gratin"><span class="badge c-p">Plat</span></div><b>Gratin dauphinois</b><small><span class="star">★</span> 4 · 1 h 30</small></div><div class="card"><div class="photo tabbouleh"><span class="badge c-e">Entrée</span></div><b>Taboulé libanais</b><small><span class="star">★</span> 3 · 20 min</small></div><div class="card"><div class="photo choco"><span class="badge c-d">Dessert</span></div><b>Fondant au chocolat</b><small><span class="star">★</span> 5 · 25 min</small></div></div>
+<div class="fab">+</div>
+</div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone tall"><div class="screen">
+<div class="photo hero crumble"><span class="ph-date">Ma photo · 12 oct.</span></div>
+<div class="rbody">
+  <div class="kick"><span class="badge-in c-d">Dessert</span><span class="star">★★★★½</span></div>
+  <h4>Crumble pommes-poires</h4>
+  <div class="tags">#automne · #famille · recette de mamie</div>
+  <div class="cook">
+    <svg><use href="#i-temp"/></svg><div><b>180 °C</b><small>chaleur tournante · th. 6</small></div>
+    <span class="sep"></span>
+    <svg><use href="#i-clock"/></svg><div><b>35 min</b><small>+ 15 min de prépa</small></div>
+  </div>
+  <div class="h-sc"><span>Ingrédients</span><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span></div>
+  <ul class="ing2">
+    <li><span class="q">4</span> pommes</li>
+    <li><span class="q">2</span> poires</li>
+    <li><span class="q">150 g</span> de farine<span class="eqi">soit 280 mL au verre</span></li>
+    <li><span class="q">100 g</span> de sucre roux<span class="eqi">soit 120 mL au verre</span></li>
+    <li><span class="q">100 g</span> de beurre froid<span class="eqi">2/5 de plaquette</span></li>
+    <li><span class="q">1 c. à café</span> de cannelle</li>
+  </ul>
+  <div class="h-sc"><span>Préparation</span></div>
+  <ol class="steps">
+    <li><b>1</b><span>Préchauffer le four. Couper les fruits en dés dans un plat beurré, saupoudrer de cannelle.</span></li>
+    <li><b>2</b><span>Sabler du bout des doigts farine, sucre, sel et beurre jusqu'à obtenir de grosses miettes.</span></li>
+    <li><b>3</b><span>Parsemer sur les fruits, enfourner jusqu'à ce que le dessus soit doré.</span></li>
+  </ol>
+  <div class="note"><b>Mes astuces</b> Doubler la cannelle. Meilleur avec des Boskoop.</div>
+</div>
+</div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+<section class="pal" style="--p-bg:#f0dfd3;--p-panel:#faf1ea;--p-ink:#3a2119;--p-dim:#7a5b4f;--p-line:rgba(58,33,25,.12);--p-accent:#3d6a4d;--p-soft:rgba(61,106,77,.11);--p-onacc:#ffffff;--p-badge:rgba(58,33,25,.6);--p-head:transparent;--p-headink:#3a2119" data-p="argile">
+  <div class="pal-text">
+    <span class="eyebrow">Palette 2 · Clair</span>
+    <h2>Argile et romarin</h2>
+    <div class="swatches"><i style="background:#f0dfd3"></i><i style="background:#faf1ea"></i><i style="background:#3a2119"></i><i style="background:#3d6a4d"></i></div>
+    <p>Fond terre cuite très pâle, comme un pot en argile, avec un vert romarin profond pour les détails. Le plus chaleureux.</p>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone"><div class="screen">
+<div class="head"><h4>Mise en place</h4><small>32 recettes · 5 à tester</small>
+<div class="search">Rechercher une recette, un ingrédient…</div></div>
+<div class="chips"><span class="chip on">Tout</span><span class="chip">Entrées</span><span class="chip">Plats</span><span class="chip">Desserts</span><span class="chip">#automne</span></div>
+<div class="grid"><div class="card"><div class="photo soup"><span class="badge c-e">Entrée</span></div><b>Velouté de potimarron</b><small><span class="star">★</span> 4 · 30 min</small></div><div class="card"><div class="photo risotto"><span class="badge c-p">Plat</span></div><b>Risotto aux champignons</b><small><span class="star">★</span> 5 · 40 min</small></div><div class="card"><div class="photo crumble"><span class="badge c-d">Dessert</span></div><b>Crumble pommes-poires</b><small><span class="star">★</span> 4,5 · 50 min</small></div><div class="card"><div class="photo gratin"><span class="badge c-p">Plat</span></div><b>Gratin dauphinois</b><small><span class="star">★</span> 4 · 1 h 30</small></div><div class="card"><div class="photo tabbouleh"><span class="badge c-e">Entrée</span></div><b>Taboulé libanais</b><small><span class="star">★</span> 3 · 20 min</small></div><div class="card"><div class="photo choco"><span class="badge c-d">Dessert</span></div><b>Fondant au chocolat</b><small><span class="star">★</span> 5 · 25 min</small></div></div>
+<div class="fab">+</div>
+</div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone tall"><div class="screen">
+<div class="photo hero crumble"><span class="ph-date">Ma photo · 12 oct.</span></div>
+<div class="rbody">
+  <div class="kick"><span class="badge-in c-d">Dessert</span><span class="star">★★★★½</span></div>
+  <h4>Crumble pommes-poires</h4>
+  <div class="tags">#automne · #famille · recette de mamie</div>
+  <div class="cook">
+    <svg><use href="#i-temp"/></svg><div><b>180 °C</b><small>chaleur tournante · th. 6</small></div>
+    <span class="sep"></span>
+    <svg><use href="#i-clock"/></svg><div><b>35 min</b><small>+ 15 min de prépa</small></div>
+  </div>
+  <div class="h-sc"><span>Ingrédients</span><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span></div>
+  <ul class="ing2">
+    <li><span class="q">4</span> pommes</li>
+    <li><span class="q">2</span> poires</li>
+    <li><span class="q">150 g</span> de farine<span class="eqi">soit 280 mL au verre</span></li>
+    <li><span class="q">100 g</span> de sucre roux<span class="eqi">soit 120 mL au verre</span></li>
+    <li><span class="q">100 g</span> de beurre froid<span class="eqi">2/5 de plaquette</span></li>
+    <li><span class="q">1 c. à café</span> de cannelle</li>
+  </ul>
+  <div class="h-sc"><span>Préparation</span></div>
+  <ol class="steps">
+    <li><b>1</b><span>Préchauffer le four. Couper les fruits en dés dans un plat beurré, saupoudrer de cannelle.</span></li>
+    <li><b>2</b><span>Sabler du bout des doigts farine, sucre, sel et beurre jusqu'à obtenir de grosses miettes.</span></li>
+    <li><b>3</b><span>Parsemer sur les fruits, enfourner jusqu'à ce que le dessus soit doré.</span></li>
+  </ol>
+  <div class="note"><b>Mes astuces</b> Doubler la cannelle. Meilleur avec des Boskoop.</div>
+</div>
+</div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+<section class="pal" style="--p-bg:#e9eee5;--p-panel:#f8f9f5;--p-ink:#22291f;--p-dim:#5e6a5c;--p-line:rgba(34,41,31,.12);--p-accent:#b5553a;--p-soft:rgba(181,85,58,.10);--p-onacc:#ffffff;--p-badge:rgba(34,41,31,.6);--p-head:#b5553a;--p-headink:#fbefe7" data-p="duo">
+  <div class="pal-text">
+    <span class="eyebrow">Palette 3 · Clair</span>
+    <h2>Les deux</h2>
+    <div class="swatches"><i style="background:#e9eee5"></i><i style="background:#f8f9f5"></i><i style="background:#22291f"></i><i style="background:#b5553a"></i><i style="background:#b5553a"></i></div>
+    <p>Fond sauge pâle et bandeau d'en-tête terre cuite. Chaque catégorie a sa couleur : sauge pour les entrées, terre cuite pour les plats, rose argile pour les desserts.</p>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone"><div class="screen">
+<div class="head"><h4>Mise en place</h4><small>32 recettes · 5 à tester</small>
+<div class="search">Rechercher une recette, un ingrédient…</div></div>
+<div class="chips"><span class="chip on">Tout</span><span class="chip">Entrées</span><span class="chip">Plats</span><span class="chip">Desserts</span><span class="chip">#automne</span></div>
+<div class="grid"><div class="card"><div class="photo soup"><span class="badge c-e">Entrée</span></div><b>Velouté de potimarron</b><small><span class="star">★</span> 4 · 30 min</small></div><div class="card"><div class="photo risotto"><span class="badge c-p">Plat</span></div><b>Risotto aux champignons</b><small><span class="star">★</span> 5 · 40 min</small></div><div class="card"><div class="photo crumble"><span class="badge c-d">Dessert</span></div><b>Crumble pommes-poires</b><small><span class="star">★</span> 4,5 · 50 min</small></div><div class="card"><div class="photo gratin"><span class="badge c-p">Plat</span></div><b>Gratin dauphinois</b><small><span class="star">★</span> 4 · 1 h 30</small></div><div class="card"><div class="photo tabbouleh"><span class="badge c-e">Entrée</span></div><b>Taboulé libanais</b><small><span class="star">★</span> 3 · 20 min</small></div><div class="card"><div class="photo choco"><span class="badge c-d">Dessert</span></div><b>Fondant au chocolat</b><small><span class="star">★</span> 5 · 25 min</small></div></div>
+<div class="fab">+</div>
+</div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone tall"><div class="screen">
+<div class="photo hero crumble"><span class="ph-date">Ma photo · 12 oct.</span></div>
+<div class="rbody">
+  <div class="kick"><span class="badge-in c-d">Dessert</span><span class="star">★★★★½</span></div>
+  <h4>Crumble pommes-poires</h4>
+  <div class="tags">#automne · #famille · recette de mamie</div>
+  <div class="cook">
+    <svg><use href="#i-temp"/></svg><div><b>180 °C</b><small>chaleur tournante · th. 6</small></div>
+    <span class="sep"></span>
+    <svg><use href="#i-clock"/></svg><div><b>35 min</b><small>+ 15 min de prépa</small></div>
+  </div>
+  <div class="h-sc"><span>Ingrédients</span><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span></div>
+  <ul class="ing2">
+    <li><span class="q">4</span> pommes</li>
+    <li><span class="q">2</span> poires</li>
+    <li><span class="q">150 g</span> de farine<span class="eqi">soit 280 mL au verre</span></li>
+    <li><span class="q">100 g</span> de sucre roux<span class="eqi">soit 120 mL au verre</span></li>
+    <li><span class="q">100 g</span> de beurre froid<span class="eqi">2/5 de plaquette</span></li>
+    <li><span class="q">1 c. à café</span> de cannelle</li>
+  </ul>
+  <div class="h-sc"><span>Préparation</span></div>
+  <ol class="steps">
+    <li><b>1</b><span>Préchauffer le four. Couper les fruits en dés dans un plat beurré, saupoudrer de cannelle.</span></li>
+    <li><b>2</b><span>Sabler du bout des doigts farine, sucre, sel et beurre jusqu'à obtenir de grosses miettes.</span></li>
+    <li><b>3</b><span>Parsemer sur les fruits, enfourner jusqu'à ce que le dessus soit doré.</span></li>
+  </ol>
+  <div class="note"><b>Mes astuces</b> Doubler la cannelle. Meilleur avec des Boskoop.</div>
+</div>
+</div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+<section class="pal" style="--p-bg:#a84c32;--p-panel:#b95c40;--p-ink:#fcf0e7;--p-dim:#f0cdbd;--p-line:rgba(252,240,231,.18);--p-accent:#d3e4c6;--p-soft:rgba(211,228,198,.16);--p-onacc:#3a2119;--p-badge:rgba(58,22,12,.55);--p-head:transparent;--p-headink:#fcf0e7" data-p="terre">
+  <div class="pal-text">
+    <span class="eyebrow">Palette 4 · Moyen</span>
+    <h2>Terre cuite pleine</h2>
+    <div class="swatches"><i style="background:#a84c32"></i><i style="background:#b95c40"></i><i style="background:#fcf0e7"></i><i style="background:#d3e4c6"></i></div>
+    <p>Tout en terre cuite, texte crème et touches vert pâle. Très affirmé, ressemble à une carte de trattoria.</p>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone"><div class="screen">
+<div class="head"><h4>Mise en place</h4><small>32 recettes · 5 à tester</small>
+<div class="search">Rechercher une recette, un ingrédient…</div></div>
+<div class="chips"><span class="chip on">Tout</span><span class="chip">Entrées</span><span class="chip">Plats</span><span class="chip">Desserts</span><span class="chip">#automne</span></div>
+<div class="grid"><div class="card"><div class="photo soup"><span class="badge c-e">Entrée</span></div><b>Velouté de potimarron</b><small><span class="star">★</span> 4 · 30 min</small></div><div class="card"><div class="photo risotto"><span class="badge c-p">Plat</span></div><b>Risotto aux champignons</b><small><span class="star">★</span> 5 · 40 min</small></div><div class="card"><div class="photo crumble"><span class="badge c-d">Dessert</span></div><b>Crumble pommes-poires</b><small><span class="star">★</span> 4,5 · 50 min</small></div><div class="card"><div class="photo gratin"><span class="badge c-p">Plat</span></div><b>Gratin dauphinois</b><small><span class="star">★</span> 4 · 1 h 30</small></div><div class="card"><div class="photo tabbouleh"><span class="badge c-e">Entrée</span></div><b>Taboulé libanais</b><small><span class="star">★</span> 3 · 20 min</small></div><div class="card"><div class="photo choco"><span class="badge c-d">Dessert</span></div><b>Fondant au chocolat</b><small><span class="star">★</span> 5 · 25 min</small></div></div>
+<div class="fab">+</div>
+</div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone tall"><div class="screen">
+<div class="photo hero crumble"><span class="ph-date">Ma photo · 12 oct.</span></div>
+<div class="rbody">
+  <div class="kick"><span class="badge-in c-d">Dessert</span><span class="star">★★★★½</span></div>
+  <h4>Crumble pommes-poires</h4>
+  <div class="tags">#automne · #famille · recette de mamie</div>
+  <div class="cook">
+    <svg><use href="#i-temp"/></svg><div><b>180 °C</b><small>chaleur tournante · th. 6</small></div>
+    <span class="sep"></span>
+    <svg><use href="#i-clock"/></svg><div><b>35 min</b><small>+ 15 min de prépa</small></div>
+  </div>
+  <div class="h-sc"><span>Ingrédients</span><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span></div>
+  <ul class="ing2">
+    <li><span class="q">4</span> pommes</li>
+    <li><span class="q">2</span> poires</li>
+    <li><span class="q">150 g</span> de farine<span class="eqi">soit 280 mL au verre</span></li>
+    <li><span class="q">100 g</span> de sucre roux<span class="eqi">soit 120 mL au verre</span></li>
+    <li><span class="q">100 g</span> de beurre froid<span class="eqi">2/5 de plaquette</span></li>
+    <li><span class="q">1 c. à café</span> de cannelle</li>
+  </ul>
+  <div class="h-sc"><span>Préparation</span></div>
+  <ol class="steps">
+    <li><b>1</b><span>Préchauffer le four. Couper les fruits en dés dans un plat beurré, saupoudrer de cannelle.</span></li>
+    <li><b>2</b><span>Sabler du bout des doigts farine, sucre, sel et beurre jusqu'à obtenir de grosses miettes.</span></li>
+    <li><b>3</b><span>Parsemer sur les fruits, enfourner jusqu'à ce que le dessus soit doré.</span></li>
+  </ol>
+  <div class="note"><b>Mes astuces</b> Doubler la cannelle. Meilleur avec des Boskoop.</div>
+</div>
+</div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+<section class="pal" style="--p-bg:#1b2821;--p-panel:#24342b;--p-ink:#eef1e8;--p-dim:#a5b3a8;--p-line:rgba(238,241,232,.10);--p-accent:#e27d5a;--p-soft:rgba(226,125,90,.14);--p-onacc:#1b2821;--p-badge:rgba(10,16,12,.6);--p-head:transparent;--p-headink:#eef1e8" data-p="foret">
+  <div class="pal-text">
+    <span class="eyebrow">Palette 5 · Sombre</span>
+    <h2>Vert forêt</h2>
+    <div class="swatches"><i style="background:#1b2821"></i><i style="background:#24342b"></i><i style="background:#eef1e8"></i><i style="background:#e27d5a"></i></div>
+    <p>La version sombre : vert très foncé, touches terre cuite. Pour le soir, ou en mode sombre automatique de la sauge ou de l'argile.</p>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone"><div class="screen">
+<div class="head"><h4>Mise en place</h4><small>32 recettes · 5 à tester</small>
+<div class="search">Rechercher une recette, un ingrédient…</div></div>
+<div class="chips"><span class="chip on">Tout</span><span class="chip">Entrées</span><span class="chip">Plats</span><span class="chip">Desserts</span><span class="chip">#automne</span></div>
+<div class="grid"><div class="card"><div class="photo soup"><span class="badge c-e">Entrée</span></div><b>Velouté de potimarron</b><small><span class="star">★</span> 4 · 30 min</small></div><div class="card"><div class="photo risotto"><span class="badge c-p">Plat</span></div><b>Risotto aux champignons</b><small><span class="star">★</span> 5 · 40 min</small></div><div class="card"><div class="photo crumble"><span class="badge c-d">Dessert</span></div><b>Crumble pommes-poires</b><small><span class="star">★</span> 4,5 · 50 min</small></div><div class="card"><div class="photo gratin"><span class="badge c-p">Plat</span></div><b>Gratin dauphinois</b><small><span class="star">★</span> 4 · 1 h 30</small></div><div class="card"><div class="photo tabbouleh"><span class="badge c-e">Entrée</span></div><b>Taboulé libanais</b><small><span class="star">★</span> 3 · 20 min</small></div><div class="card"><div class="photo choco"><span class="badge c-d">Dessert</span></div><b>Fondant au chocolat</b><small><span class="star">★</span> 5 · 25 min</small></div></div>
+<div class="fab">+</div>
+</div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone tall"><div class="screen">
+<div class="photo hero crumble"><span class="ph-date">Ma photo · 12 oct.</span></div>
+<div class="rbody">
+  <div class="kick"><span class="badge-in c-d">Dessert</span><span class="star">★★★★½</span></div>
+  <h4>Crumble pommes-poires</h4>
+  <div class="tags">#automne · #famille · recette de mamie</div>
+  <div class="cook">
+    <svg><use href="#i-temp"/></svg><div><b>180 °C</b><small>chaleur tournante · th. 6</small></div>
+    <span class="sep"></span>
+    <svg><use href="#i-clock"/></svg><div><b>35 min</b><small>+ 15 min de prépa</small></div>
+  </div>
+  <div class="h-sc"><span>Ingrédients</span><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span></div>
+  <ul class="ing2">
+    <li><span class="q">4</span> pommes</li>
+    <li><span class="q">2</span> poires</li>
+    <li><span class="q">150 g</span> de farine<span class="eqi">soit 280 mL au verre</span></li>
+    <li><span class="q">100 g</span> de sucre roux<span class="eqi">soit 120 mL au verre</span></li>
+    <li><span class="q">100 g</span> de beurre froid<span class="eqi">2/5 de plaquette</span></li>
+    <li><span class="q">1 c. à café</span> de cannelle</li>
+  </ul>
+  <div class="h-sc"><span>Préparation</span></div>
+  <ol class="steps">
+    <li><b>1</b><span>Préchauffer le four. Couper les fruits en dés dans un plat beurré, saupoudrer de cannelle.</span></li>
+    <li><b>2</b><span>Sabler du bout des doigts farine, sucre, sel et beurre jusqu'à obtenir de grosses miettes.</span></li>
+    <li><b>3</b><span>Parsemer sur les fruits, enfourner jusqu'à ce que le dessus soit doré.</span></li>
+  </ol>
+  <div class="note"><b>Mes astuces</b> Doubler la cannelle. Meilleur avec des Boskoop.</div>
+</div>
+</div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+
+<section class="reco">
+  <span class="eyebrow">Mon avis</span>
+  <h2>Ce que je choisirais</h2>
+  <ul>
+    <li><strong>Sauge et tomate (1) le jour, Vert forêt (5) le soir.</strong> L'app bascule toute seule selon le mode du téléphone. Le vert pâle reste doux derrière les photos, et la terre cuite ne sert que là où on doit regarder : les quantités, la cuisson, le bouton d'ajout.</li>
+    <li>Si tu veux plus de terre cuite, <strong>Les deux (3)</strong> apporte un bandeau en terre cuite et un code couleur par catégorie, qui aide à repérer un dessert dans la grille.</li>
+    <li>La terre cuite pleine (4) a beaucoup de caractère, mais elle écrase les photos de plats, qui sont souvent elles-mêmes dans les tons orangés.</li>
+  </ul>
+</section>
+</div>

@@ -1,0 +1,392 @@
+<title>Carnet de recettes, pistes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: one long page, each direction = text column + two phone mockups side by side */
+:root{
+  --bg:#f3f2ef; --surface:#ffffff; --fg:#1d1c20; --dim:#5f5d66; --line:#dcd9d2; --accent:#8a6a24;
+  --f-display:'Fraunces',Georgia,serif; --f-body:'Inter',-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121116;--surface:#1b1a20;--fg:#f1efea;--dim:#a3a1ad;--line:#2d2b33;--accent:#c9a961;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121116;--surface:#1b1a20;--fg:#f1efea;--dim:#a3a1ad;--line:#2d2b33;--accent:#c9a961;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15}
+h3{font-size:18px}
+p{margin:0}
+.intro{display:flex;flex-direction:column;gap:14px;max-width:68ch}
+.intro p{color:var(--dim)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+.dir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start;padding-top:40px;border-top:1px solid var(--line)}
+.dir-text{display:flex;flex-direction:column;gap:16px;max-width:60ch;min-width:0}
+.dir-text .pitch{color:var(--dim)}
+.dir-text ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}
+.pc b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.phones{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+@media (max-width:900px){.dir{grid-template-columns:minmax(0,1fr)}.pc{grid-template-columns:1fr}}
+
+/* ---------- Phone shell (shared) ---------- */
+.phone{width:272px;max-width:100%;height:560px;border-radius:34px;padding:9px;background:#18171b;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.screen{height:100%;border-radius:26px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);font-size:12.5px;line-height:1.45;position:relative;display:flex;flex-direction:column}
+.cap{font-size:12px;color:var(--dim);text-align:center;margin-top:8px}
+.ph-col{display:flex;flex-direction:column}
+.photo{border-radius:8px;position:relative;overflow:hidden;flex:none}
+.photo.crumble{background:radial-gradient(circle at 30% 35%,#e8c27a 0 14%,transparent 15%),radial-gradient(circle at 65% 55%,#d9a75a 0 18%,transparent 19%),radial-gradient(circle at 45% 70%,#c98b45 0 12%,transparent 13%),linear-gradient(160deg,#b9773a,#e1b56e 55%,#8f4f26)}
+.photo.soup{background:radial-gradient(circle at 50% 50%,#f0a040 0 38%,#fff6e6 39% 44%,transparent 45%),linear-gradient(135deg,#6b7f5c,#3e4d36)}
+.photo.risotto{background:radial-gradient(circle at 40% 45%,#7a5a3a 0 8%,transparent 9%),radial-gradient(circle at 62% 58%,#6b4d30 0 7%,transparent 8%),radial-gradient(circle at 50% 50%,#efe2c4 0 42%,#ddd 43% 47%,transparent 48%),linear-gradient(135deg,#2f3a44,#4b5966)}
+.photo.tabbouleh{background:radial-gradient(circle at 35% 40%,#d94a3a 0 6%,transparent 7%),radial-gradient(circle at 60% 60%,#d94a3a 0 5%,transparent 6%),radial-gradient(circle at 50% 50%,#7fae4a 0 40%,#f3efe6 41% 46%,transparent 47%),linear-gradient(135deg,#c9b38f,#a8916b)}
+.photo.gratin{background:radial-gradient(circle at 40% 40%,#c9862f 0 10%,transparent 11%),radial-gradient(circle at 60% 60%,#b5701f 0 9%,transparent 10%),linear-gradient(135deg,#e8c47b,#d7a24c)}
+.photo .tag{position:absolute;left:8px;bottom:6px;font-size:10px;color:#fff;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px;font-family:'Inter',sans-serif}
+.stars{color:var(--p-accent);letter-spacing:1px;font-size:12px}
+.stars i{font-style:normal;opacity:.3}
+.ingr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ingr li{display:grid;grid-template-columns:1fr auto;column-gap:8px;padding:5px 0}
+.ingr .eq{grid-column:1/-1}
+.qty{font-variant-numeric:tabular-nums;font-weight:600}
+.serv{display:inline-flex;align-items:center;gap:8px}
+.serv span.b{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid currentColor;font-size:13px;line-height:1}
+.scroll{flex:1;overflow:hidden;display:flex;flex-direction:column}
+
+/* ---------- 1. Le carnet (handwritten notebook) ---------- */
+.d1{--p-bg:#fbfaf5;--p-ink:#2b2a33;--p-accent:#d0543a;--p-body:'Lora',Georgia,serif;--pen:#2f55a4;--rule:#cfdcee}
+.d1 .screen{background:repeating-linear-gradient(to bottom,transparent 0 23px,var(--rule) 23px 24px),var(--p-bg);background-position:0 12px}
+.d1 .hand{font-family:'Caveat',cursive}
+.d1 .top{padding:22px 18px 10px;background:#c8a77a;color:#3a2c1c;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px)}
+.d1 .top .hand{font-size:30px;font-weight:700;line-height:1}
+.d1 .top small{font-size:11px;opacity:.8}
+.d1 .search{margin:12px 16px 6px;padding:6px 10px;border:1.5px dashed #b9b4a6;border-radius:6px;color:#8b877c}
+.d1 .chips{display:flex;gap:6px;padding:4px 16px 8px;flex-wrap:wrap}
+.d1 .chip{font-family:'Caveat',cursive;font-size:16px;padding:0 9px;border-radius:12px;border:1.5px solid #3a2c1c33}
+.d1 .chip.on{background:#f5d76e;border-color:#e2bf45}
+.d1 .item{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:8px 16px;align-items:center}
+.d1 .item .photo{height:48px;border-radius:2px;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.d1 .item:nth-child(even) .photo{transform:rotate(2deg)}
+.d1 .item b{font-weight:600;font-size:13px;display:block}
+.d1 .item .hand{color:var(--pen);font-size:15px;line-height:1}
+.d1 .det-photo{margin:22px 22px 6px;height:150px;border:6px solid #fff;border-bottom-width:22px;border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.22);transform:rotate(-2deg);position:relative}
+.d1 .tape{position:absolute;top:14px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(242,196,120,.75);transform:rotate(3deg);z-index:2}
+.d1 .det-photo .tag{background:none;color:#555;bottom:-19px;left:4px;font-family:'Caveat',cursive;font-size:14px}
+.d1 .body{padding:8px 18px;display:flex;flex-direction:column;gap:6px}
+.d1 h4{font-family:'Caveat',cursive;font-size:28px;line-height:1;margin:0;font-weight:700}
+.d1 .meta{display:flex;justify-content:space-between;align-items:center}
+.d1 .pill{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:#d0543a;padding:1px 7px;border-radius:3px}
+.d1 .ingr li{padding:2px 0}
+.d1 .eq{font-family:'Caveat',cursive;color:var(--pen);font-size:16px;line-height:1;padding-left:10px}
+.d1 .note{font-family:'Caveat',cursive;font-size:17px;color:var(--pen);background:#fff6b8;padding:6px 10px;transform:rotate(1deg);box-shadow:0 1px 3px rgba(0,0,0,.15);line-height:1.1}
+
+/* ---------- 2. Le livre (classic cookbook) ---------- */
+.d2{--p-bg:#ffffff;--p-ink:#1b2a24;--p-accent:#b8862b;--p-body:'Cormorant Garamond',Georgia,serif;--green:#1f4d3a}
+.d2 .screen{font-size:14.5px}
+.d2 .top{padding:30px 22px 6px;text-align:center}
+.d2 .top .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--p-accent);font-family:'Inter',sans-serif;font-weight:500}
+.d2 .top h4{font-size:30px;margin:4px 0 0;font-weight:600;color:var(--green);font-style:italic}
+.d2 .orn{text-align:center;color:var(--p-accent);font-size:14px;letter-spacing:.6em;margin:2px 0 6px}
+.d2 .chips{display:flex;justify-content:center;gap:12px;font-variant:small-caps;letter-spacing:.06em;font-size:15px;padding:0 10px 8px;border-bottom:1px solid #e6e1d4;margin:0 18px}
+.d2 .chip.on{color:var(--green);font-weight:700;border-bottom:2px solid var(--p-accent)}
+.d2 .toc{padding:8px 22px;display:flex;flex-direction:column;gap:4px}
+.d2 .chap{font-variant:small-caps;letter-spacing:.1em;color:var(--p-accent);font-size:14px;margin-top:8px}
+.d2 .row{display:flex;align-items:baseline;gap:6px}
+.d2 .row span.t{white-space:nowrap}
+.d2 .row .dots{flex:1;border-bottom:1.5px dotted #b9b2a1;transform:translateY(-4px)}
+.d2 .row .n{font-variant-numeric:oldstyle-nums;color:var(--green);font-weight:600}
+.d2 .row .s{font-size:11px;color:var(--p-accent)}
+.d2 .det-photo{height:160px;border-radius:0;margin:0}
+.d2 .body{padding:14px 22px;display:flex;flex-direction:column;gap:8px}
+.d2 .k2{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--p-accent);font-family:'Inter',sans-serif;text-align:center}
+.d2 h4{font-size:26px;line-height:1.05;margin:0;color:var(--green);text-align:center;font-weight:600}
+.d2 .meta{display:flex;justify-content:center;gap:12px;align-items:center;font-size:13px;font-style:italic}
+.d2 .sect{font-variant:small-caps;letter-spacing:.12em;font-size:14px;color:var(--p-accent);border-bottom:1px solid #e6e1d4;padding-bottom:2px}
+.d2 .ingr li{padding:2px 0}
+.d2 .ingr .qty{color:var(--green);text-align:right;order:-1;grid-column:auto}
+.d2 .ingr li{grid-template-columns:62px 1fr}
+.d2 .eq{grid-column:2;font-size:12.5px;font-style:italic;color:#7a6a45}
+.d2 .step{display:grid;grid-template-columns:22px 1fr;gap:4px}
+.d2 .step b{font-size:22px;color:var(--p-accent);line-height:1;font-weight:600}
+
+/* ---------- 3. La fiche bristol (index cards in a box) ---------- */
+.d3{--p-bg:#e9e4da;--p-ink:#262a33;--p-accent:#d1453b;--p-body:'Courier Prime','Courier New',monospace;--blue:#9cc0e6;--c-entree:#7ca982;--c-plat:#e0703c;--c-dessert:#d98bb0}
+.d3 .top{padding:22px 16px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.d3 .top h4{margin:0;font-size:20px;font-weight:700}
+.d3 .top small{font-size:11px;opacity:.7}
+.d3 .tabs{display:flex;gap:4px;padding:6px 12px 0}
+.d3 .tabs span{flex:1;text-align:center;padding:5px 0 4px;border-radius:7px 7px 0 0;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.d3 .t-e{background:var(--c-entree)} .d3 .t-p{background:var(--c-plat)} .d3 .t-d{background:var(--c-dessert)}
+.d3 .tabs span.off{opacity:.45}
+.d3 .box{flex:1;padding:0 10px;position:relative}
+.d3 .card{background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.18);padding:8px 10px 8px 26px;position:relative;margin-top:-4px;background-image:linear-gradient(to right,transparent 18px,#e98b8b 18px 19px,transparent 19px),repeating-linear-gradient(to bottom,transparent 0 17px,var(--blue) 17px 18px);background-position:0 0,0 22px}
+.d3 .card:first-child{margin-top:0;border-top:4px solid var(--c-dessert)}
+.d3 .card .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.d3 .card b{font-size:13px}
+.d3 .card small{font-size:11px;opacity:.7}
+.d3 .card.e{border-top:4px solid var(--c-entree)} .d3 .card.p{border-top:4px solid var(--c-plat)} .d3 .card.d{border-top:4px solid var(--c-dessert)}
+.d3 .fab{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--p-ink);color:#fff;display:grid;place-items:center;font-size:24px;font-family:'Inter',sans-serif}
+.d3 .big{margin:10px;flex:1;background:#fff;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);position:relative;background-image:linear-gradient(to right,transparent 22px,#e98b8b 22px 23px,transparent 23px),repeating-linear-gradient(to bottom,transparent 0 19px,var(--blue) 19px 20px);background-position:0 0,0 6px;padding:12px 12px 12px 30px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.d3 .big .corner{position:absolute;top:0;right:14px;background:var(--c-dessert);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:0 0 6px 6px;text-transform:uppercase}
+.d3 .big h4{margin:6px 0 0;font-size:17px;line-height:1.15}
+.d3 .big .photo{height:92px;border-radius:2px}
+.d3 .meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.d3 .ingr li{padding:1px 0}
+.d3 .eq{font-size:11px;color:#5277a8}
+.d3 .note{font-size:11.5px;border-top:1px dashed #aaa;padding-top:5px}
+.d3 .stars{color:var(--p-accent)}
+
+/* ---------- 4. Soirée (continuity with My Collection) ---------- */
+.d4{--p-bg:#0f0e13;--p-ink:#f4f2ed;--p-accent:#c9a961;--p-body:'Inter',sans-serif;--dimp:#a3a1ad}
+.d4 .screen{background:radial-gradient(circle at 20% 0%,rgba(201,169,97,.10),transparent 50%),var(--p-bg)}
+.d4 .top{padding:24px 16px 6px}
+.d4 .top h4{font-family:'Fraunces',serif;font-weight:500;font-size:24px;margin:0}
+.d4 .top small{color:var(--dimp);font-size:11px}
+.d4 .search{margin:8px 16px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(236,234,244,.08);color:#6f6d7a}
+.d4 .chips{display:flex;gap:6px;padding:0 16px 10px}
+.d4 .chip{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid rgba(236,234,244,.14);color:var(--dimp)}
+.d4 .chip.on{background:rgba(201,169,97,.15);border-color:rgba(201,169,97,.5);color:var(--p-accent)}
+.d4 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.d4 .grid .photo{height:110px;border-radius:10px}
+.d4 .grid b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:13px;margin-top:5px;line-height:1.2}
+.d4 .grid small{color:var(--dimp);font-size:10.5px}
+.d4 .det-photo{height:200px;border-radius:0;margin:0}
+.d4 .det-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,#0f0e13)}
+.d4 .over{position:absolute;left:16px;right:16px;top:138px;z-index:2}
+.d4 .over h4{font-family:'Fraunces',serif;font-weight:500;font-size:22px;margin:0;line-height:1.1}
+.d4 .body{padding:8px 16px;display:flex;flex-direction:column;gap:8px}
+.d4 .meta{display:flex;justify-content:space-between;align-items:center;color:var(--dimp);font-size:11.5px}
+.d4 .ttag{display:flex;gap:5px}
+.d4 .ttag span{font-size:10.5px;color:var(--p-accent);background:rgba(201,169,97,.12);padding:1px 8px;border-radius:999px}
+.d4 .panel{background:#17161d;border:1px solid rgba(236,234,244,.08);border-radius:12px;padding:8px 12px}
+.d4 .ingr li{border-bottom:1px solid rgba(236,234,244,.06)}
+.d4 .ingr li:last-child{border:0}
+.d4 .eq{color:var(--dimp);font-size:11px}
+.d4 .switch{display:flex;background:rgba(255,255,255,.05);border-radius:8px;padding:2px;font-size:10.5px}
+.d4 .switch span{padding:2px 8px;border-radius:6px;color:var(--dimp)}
+.d4 .switch span.on{background:rgba(201,169,97,.2);color:var(--p-accent)}
+
+/* ---------- Names ---------- */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.name{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.name h3{font-size:24px}
+.name .lang{font-size:12px;color:var(--accent);font-weight:600}
+.name p{color:var(--dim);font-size:14px}
+.name.pick{border-color:var(--accent);border-width:2px}
+.reco{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.reco p{color:var(--dim)}
+.reco strong{color:var(--fg)}
+</style>
+
+<div class="wrap">
+
+<header class="intro">
+  <span class="eyebrow">Avant de coder</span>
+  <h1>Quatre pistes pour ton carnet de recettes</h1>
+  <p>Chaque piste montre deux écrans de téléphone : le carnet (liste filtrable par entrée, plat, dessert) et une fiche recette avec ta photo, la note, les tags et l'équivalence en verre doseur sous chaque ingrédient. Les fonctions sont les mêmes partout : compte, filtres, photos, notes et commentaires, partage en lecture seule, installation sur le téléphone. Seule l'ambiance change.</p>
+  <p>Les recettes et les photos sont des exemples, dessinés en CSS.</p>
+</header>
+
+<!-- 1 -->
+<section class="dir">
+  <div class="dir-text">
+    <span class="eyebrow">Piste 1</span>
+    <h2>Le carnet de cuisine</h2>
+    <p class="pitch">Le cahier à spirale qu'on garde près des fourneaux : papier ligné, photos tirées et scotchées, annotations au stylo bleu. Les équivalences en verre doseur sont écrites à la main sous la quantité, comme on les ajoute soi-même dans la marge.</p>
+    <ul>
+      <li>Les tags et commentaires prennent la forme de post-it</li>
+      <li>Chaque photo est un tirage légèrement de travers, avec sa date</li>
+      <li>Couverture en kraft, qu'on pourrait personnaliser</li>
+    </ul>
+    <div class="pc"><div><b>Pour</b>Très chaleureux et personnel, on a l'impression de feuilleter un vrai cahier.</div><div><b>Contre</b>L'écriture manuscrite se lit moins bien en petit ; à doser pour rester lisible en cuisine.</div></div>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone d1"><div class="screen">
+      <div class="top"><div class="hand">Mes recettes</div><small>32 recettes · 4 partagées</small></div>
+      <div class="search">Chercher une recette, un ingrédient…</div>
+      <div class="chips"><span class="chip on">tout</span><span class="chip">entrées</span><span class="chip">plats</span><span class="chip">desserts</span></div>
+      <div class="item"><div class="photo soup"></div><div><b>Velouté de potimarron</b><span class="stars">★★★★<i>★</i></span> <span class="hand">entrée</span></div></div>
+      <div class="item"><div class="photo risotto"></div><div><b>Risotto aux champignons</b><span class="stars">★★★★★</span> <span class="hand">plat</span></div></div>
+      <div class="item"><div class="photo crumble"></div><div><b>Crumble pommes-poires</b><span class="stars">★★★★<i>★</i></span> <span class="hand">dessert</span></div></div>
+      <div class="item"><div class="photo tabbouleh"></div><div><b>Taboulé libanais</b><span class="stars">★★★<i>★★</i></span> <span class="hand">entrée</span></div></div>
+      <div class="item"><div class="photo gratin"></div><div><b>Gratin dauphinois</b><span class="stars">★★★★<i>★</i></span> <span class="hand">plat</span></div></div>
+    </div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone d1"><div class="screen">
+      <div class="det-photo photo crumble"><span class="tag">12 oct., chez maman</span></div>
+      <div class="tape"></div>
+      <div class="body">
+        <div class="meta"><span class="pill">Dessert</span><span class="stars">★★★★<i>★</i></span></div>
+        <h4>Crumble pommes-poires</h4>
+        <div class="meta"><span>#automne #famille</span><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span></div>
+        <ul class="ingr">
+          <li><span>Farine</span><span class="qty">150 g</span><span class="eq">≈ 280 mL au verre doseur</span></li>
+          <li><span>Sucre roux</span><span class="qty">100 g</span><span class="eq">≈ 120 mL au verre doseur</span></li>
+          <li><span>Beurre</span><span class="qty">100 g</span><span class="eq">≈ 2/5 de plaquette</span></li>
+        </ul>
+        <div class="note">Doubler la cannelle ! Meilleur avec des Boskoop.</div>
+      </div>
+    </div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="dir">
+  <div class="dir-text">
+    <span class="eyebrow">Piste 2</span>
+    <h2>Le livre de cuisine</h2>
+    <p class="pitch">Un beau livre relié, mis en page avec soin : le carnet s'ouvre sur un sommaire par chapitres (entrées, plats, desserts) avec points de conduite et numéros de page. La fiche recette a sa grande photo pleine largeur, ses ingrédients en colonne et ses étapes numérotées.</p>
+    <ul>
+      <li>Les catégories deviennent des chapitres, les tags un index en fin de livre</li>
+      <li>Équivalences discrètes, en italique sous la quantité</li>
+      <li>Sur ordinateur ou tablette, la recette s'affiche en double page</li>
+    </ul>
+    <div class="pc"><div><b>Pour</b>Élégant et très « livre de recettes », il met tes photos en valeur.</div><div><b>Contre</b>Plus sobre, moins ludique ; le sommaire se prête mal à une grille de photos.</div></div>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone d2"><div class="screen">
+      <div class="top"><div class="k">Le carnet de</div><h4>Marlène</h4></div>
+      <div class="orn">· · ·</div>
+      <div class="chips"><span class="chip on">Sommaire</span><span class="chip">Index</span><span class="chip">Favoris</span></div>
+      <div class="toc">
+        <div class="chap">i · Entrées</div>
+        <div class="row"><span class="t">Velouté de potimarron</span><span class="dots"></span><span class="n">12</span></div>
+        <div class="row"><span class="t">Taboulé libanais</span><span class="dots"></span><span class="n">14</span></div>
+        <div class="chap">ii · Plats</div>
+        <div class="row"><span class="t">Gratin dauphinois</span><span class="dots"></span><span class="n">27</span></div>
+        <div class="row"><span class="t">Risotto aux champignons</span><span class="s">★</span><span class="dots"></span><span class="n">31</span></div>
+        <div class="chap">iii · Desserts</div>
+        <div class="row"><span class="t">Crumble pommes-poires</span><span class="dots"></span><span class="n">42</span></div>
+        <div class="row"><span class="t">Fondant au chocolat</span><span class="s">★</span><span class="dots"></span><span class="n">45</span></div>
+      </div>
+    </div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone d2"><div class="screen">
+      <div class="det-photo photo crumble"><span class="tag">Ma photo</span></div>
+      <div class="body">
+        <div class="k2">Desserts · page 42</div>
+        <h4>Crumble pommes-poires</h4>
+        <div class="meta"><span class="stars">★★★★<i>★</i></span><span>pour 6 · 45 min</span></div>
+        <div class="sect">Ingrédients</div>
+        <ul class="ingr">
+          <li><span>Farine</span><span class="qty">150 g</span><span class="eq">soit 280 mL au verre doseur</span></li>
+          <li><span>Sucre roux</span><span class="qty">100 g</span><span class="eq">soit 120 mL au verre doseur</span></li>
+        </ul>
+        <div class="sect">Préparation</div>
+        <div class="step"><b>1</b><span>Sabler la farine, le sucre et le beurre du bout des doigts.</span></div>
+      </div>
+    </div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="dir">
+  <div class="dir-text">
+    <span class="eyebrow">Piste 3</span>
+    <h2>La boîte à fiches</h2>
+    <p class="pitch">La boîte en métal de mamie remplie de fiches bristol : lignes bleues, marge rouge, texte à la machine à écrire. Chaque catégorie a son intercalaire de couleur (vert pour les entrées, orange pour les plats, rose pour les desserts), et on fait défiler les fiches comme dans la boîte.</p>
+    <ul>
+      <li>Les intercalaires servent directement de filtre</li>
+      <li>Le bouton + ajoute une fiche vierge à remplir</li>
+      <li>Partager le carnet, c'est prêter la boîte : on la consulte sans pouvoir écrire dedans</li>
+    </ul>
+    <div class="pc"><div><b>Pour</b>Très identifiable, le code couleur rend le tri par catégorie immédiat.</div><div><b>Contre</b>La police machine à écrire fatigue sur de longues étapes ; on la garderait pour les titres.</div></div>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone d3"><div class="screen">
+      <div class="top"><h4>Ma boîte</h4><small>32 fiches</small></div>
+      <div class="tabs"><span class="t-e off">Entrées</span><span class="t-p off">Plats</span><span class="t-d">Desserts</span></div>
+      <div class="box">
+        <div class="card"><div class="row"><b>Crumble pommes-poires</b><span class="stars">★★★★☆</span></div><small>#automne #famille · 45 min</small></div>
+        <div class="card d"><div class="row"><b>Fondant au chocolat</b><span class="stars">★★★★★</span></div><small>#rapide · 25 min</small></div>
+        <div class="card d"><div class="row"><b>Tarte au citron</b><span class="stars">★★★★☆</span></div><small>#été · 1 h 20</small></div>
+        <div class="card d"><div class="row"><b>Riz au lait</b><span class="stars">★★★☆☆</span></div><small>#réconfort · 50 min</small></div>
+        <div class="card d"><div class="row"><b>Clafoutis aux cerises</b><span class="stars">★★★★☆</span></div><small>#été · 50 min</small></div>
+        <div class="card d"><div class="row"><b>Madeleines</b><span class="stars">★★★☆☆</span></div><small>#goûter · 30 min</small></div>
+      </div>
+      <div class="fab">+</div>
+    </div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone d3"><div class="screen">
+      <div class="big">
+        <span class="corner">Dessert</span>
+        <h4>Crumble pommes-poires</h4>
+        <div class="photo crumble"><span class="tag">Ma photo</span></div>
+        <div class="meta"><span class="stars">★★★★☆</span><span class="serv"><span class="b">−</span>6 pers.<span class="b">+</span></span></div>
+        <ul class="ingr">
+          <li><span>Farine</span><span class="qty">150 g</span><span class="eq">→ 280 mL (verre doseur)</span></li>
+          <li><span>Sucre roux</span><span class="qty">100 g</span><span class="eq">→ 120 mL (verre doseur)</span></li>
+          <li><span>Beurre</span><span class="qty">100 g</span><span class="eq">→ 2/5 de plaquette</span></li>
+        </ul>
+        <div class="note">Note : doubler la cannelle. Meilleur avec des Boskoop.</div>
+      </div>
+    </div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="dir">
+  <div class="dir-text">
+    <span class="eyebrow">Piste 4</span>
+    <h2>Dans la lignée de My Collection</h2>
+    <p class="pitch">La même famille visuelle que ton app actuelle : fond sombre, doré, titres en Fraunces. Les recettes sont des cartes photo en grille, et la fiche s'ouvre sur ta photo en grand. Un interrupteur « g / verre » bascule toutes les quantités d'un coup.</p>
+    <ul>
+      <li>Tes applis forment une gamme cohérente sur ton site perso</li>
+      <li>On réutilise compte, partage en lecture seule, synchro hors ligne et mode démo déjà codés</li>
+      <li>Les photos de plats ressortent très bien sur fond sombre</li>
+    </ul>
+    <div class="pc"><div><b>Pour</b>Le plus rapide à construire, et cohérent avec tes autres applis.</div><div><b>Contre</b>Moins « livre de recettes » ; un fond sombre se lit moins bien en pleine lumière de cuisine.</div></div>
+  </div>
+  <div class="phones">
+    <div class="ph-col"><div class="phone d4"><div class="screen">
+      <div class="top"><h4>My Cookbook</h4><small>32 recettes</small></div>
+      <div class="search">Rechercher…</div>
+      <div class="chips"><span class="chip on">Tout</span><span class="chip">Entrées</span><span class="chip">Plats</span><span class="chip">Desserts</span></div>
+      <div class="grid">
+        <div><div class="photo soup"></div><b>Velouté de potimarron</b><small>Entrée · ★ 4</small></div>
+        <div><div class="photo risotto"></div><b>Risotto aux champignons</b><small>Plat · ★ 5</small></div>
+        <div><div class="photo crumble"></div><b>Crumble pommes-poires</b><small>Dessert · ★ 4,5</small></div>
+        <div><div class="photo gratin"></div><b>Gratin dauphinois</b><small>Plat · ★ 4</small></div>
+      </div>
+    </div></div><p class="cap">Le carnet</p></div>
+    <div class="ph-col"><div class="phone d4"><div class="screen">
+      <div class="det-photo photo crumble"></div>
+      <div class="over"><h4>Crumble pommes-poires</h4></div>
+      <div class="body">
+        <div class="meta"><span class="stars">★★★★<i>★</i></span><span>Dessert · 45 min</span></div>
+        <div class="ttag"><span>automne</span><span>famille</span></div>
+        <div class="meta"><span class="serv"><span class="b">−</span>6 parts<span class="b">+</span></span><span class="switch"><span>g</span><span class="on">verre</span></span></div>
+        <div class="panel"><ul class="ingr">
+          <li><span>Farine</span><span class="qty">280 mL</span><span class="eq">150 g</span></li>
+          <li><span>Sucre roux</span><span class="qty">120 mL</span><span class="eq">100 g</span></li>
+          <li><span>Beurre</span><span class="qty">2/5 plaq.</span><span class="eq">100 g</span></li>
+        </ul></div>
+      </div>
+    </div></div><p class="cap">La recette</p></div>
+  </div>
+</section>
+
+<section class="dir" style="grid-template-columns:minmax(0,1fr)">
+  <div class="dir-text" style="max-width:none">
+    <span class="eyebrow">Noms</span>
+    <h2>Huit idées de nom</h2>
+    <p class="pitch">Tous se lisent en anglais et en français. Je n'ai pas vérifié la disponibilité dans les stores : pour une app web installée depuis GitHub Pages, ça compte moins, mais certains sont déjà pris par des apps de cuisine.</p>
+  </div>
+  <div class="names">
+    <div class="name pick"><h3>Mise en place</h3><span class="lang">FR et EN, mon préféré</span><p>Terme français utilisé tel quel dans toutes les cuisines anglophones : tout préparer avant de cuisiner.</p></div>
+    <div class="name"><h3>My Cookbook</h3><span class="lang">EN, compris en FR</span><p>Dans la continuité de My Collection et My Trips. Simple, mais peu distinctif.</p></div>
+    <div class="name"><h3>Spoonful</h3><span class="lang">EN</span><p>« Une cuillerée » : un clin d'œil aux mesures sans balance.</p></div>
+    <div class="name"><h3>Sous-Chef</h3><span class="lang">FR et EN</span><p>Le second en cuisine, celui qui t'aide. Même mot dans les deux langues.</p></div>
+    <div class="name"><h3>Grimoire</h3><span class="lang">FR et EN</span><p>Le livre de recettes secrètes. Va bien avec la piste carnet ou livre.</p></div>
+    <div class="name"><h3>Pinch</h3><span class="lang">EN</span><p>« Une pincée ». Court, se retient bien, joli en icône.</p></div>
+    <div class="name"><h3>Toque</h3><span class="lang">FR et EN</span><p>La toque du chef, mot repris en anglais. Une syllabe.</p></div>
+    <div class="name"><h3>Recipe Box</h3><span class="lang">EN</span><p>Littéralement la boîte à fiches : parfait avec la piste 3, mais générique.</p></div>
+  </div>
+</section>
+
+<section class="reco">
+  <span class="eyebrow">Mon avis</span>
+  <h2>Ce que je choisirais</h2>
+  <p><strong>La boîte à fiches (piste 3), avec le nom Mise en place.</strong> Les intercalaires de couleur font le tri entrée, plat, dessert d'un coup d'œil, et la fiche bristol est l'objet de recette par excellence. Je garderais la machine à écrire pour les titres et une police plus lisible pour les étapes, et j'emprunterais à la piste 1 les notes en post-it.</p>
+  <p>On peut mélanger les pistes : dis-moi ce que tu gardes de chacune.</p>
+</section>
+
+</div>
