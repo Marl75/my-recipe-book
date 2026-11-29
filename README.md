@@ -37,6 +37,6 @@ books/{bookId}/photos/{id}   { recipeId, n, data }
 ## Development
 
 - **Run locally**: `python3 -m http.server 8000`, then open http://localhost:8000/?demo
-- **Tests**: `node --test tests/` (ingredient parsing, measuring-jug conversions, servings, pasted-text reading)
+- **Tests**: `node --test tests/*.test.mjs` (ingredient parsing, measuring-jug conversions, servings, pasted-text reading)
 - **Icons**: drawn in `icon.svg` (wooden spoon on white); the PNGs are exported with `tools/export-icons.html` (open it through a local server)
 - The previous attempt (Instagram import, “Cookbook”) is kept on the `dev` branch

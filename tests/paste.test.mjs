@@ -1,4 +1,4 @@
-// Tests du pré-remplissage par texte collé (js/paste.js) : node --test tests/
+// Tests du pré-remplissage par texte collé (js/paste.js) : node --test tests/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';

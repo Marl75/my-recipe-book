@@ -1,4 +1,4 @@
-// Tests des fonctions d'ingrédients (js/units.js) : node --test tests/
+// Tests des fonctions d'ingrédients (js/units.js) : node --test tests/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
