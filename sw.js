@@ -7,7 +7,7 @@ const CACHE = 'my-recipe-book';
 const CORE = [
   './', './index.html', './manifest.json', './css/styles.css',
   './js/config.js', './js/i18n.js', './js/units.js', './js/photos.js', './js/paste.js', './js/data.js', './js/demo.js', './js/app.js',
-  './icon-192.png', './icon-512.png', './icon-32.png', './icon-180.png',
+  './icon.svg', './icon-192.png', './icon-512.png', './icon-32.png', './icon-180.png',
 ];
 const STATIC_HOSTS = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

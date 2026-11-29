@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="UTF-8">
+<title>Export des icônes</title>
+<!-- Tire les PNG de l'appli de icon.svg. Ouvrir via un serveur local
+     (python3 -m http.server 8000 puis http://localhost:8000/tools/export-icons.html) :
+     chaque image s'affiche avec un lien pour l'enregistrer à la racine du projet.
+     L'icône « maskable » (Android) réduit le dessin à 80 % pour qu'il reste dans le cercle. -->
+<body style="font-family: system-ui; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px;">
+<script>
+const SIZES = [
+  ['icon-32.png', 32, 1], ['icon-180.png', 180, 1], ['icon-192.png', 192, 1],
+  ['icon-512.png', 512, 1], ['icon-maskable-512.png', 512, 0.8],
+];
+window.PNGS = {};
+fetch('../icon.svg').then(r => r.text()).then(async svg => {
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  for (const [name, size, scale] of SIZES) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+    const s = size * scale, o = (size - s) / 2;
+    ctx.drawImage(img, o, o, s, s);
+    const url = c.toDataURL('image/png');
+    window.PNGS[name] = url;
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<img src="${url}" width="${Math.min(size, 180)}" style="border:1px solid #ddd"><figcaption><a download="${name}" href="${url}">${name}</a></figcaption>`;
+    document.body.appendChild(fig);
+  }
+  window.DONE = true;
+});
+</script>
+</body>
+</html>

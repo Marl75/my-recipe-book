@@ -1,0 +1,117 @@
+<title>Icône My Recipe Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&display=swap">
+<style>
+/* Layout: a phone home screen with all candidates first, then one card per icon (large + small sizes) */
+:root {
+  --bg: #e9eee5; --surface: #f8f9f5; --fg: #22291f; --dim: #5e6a5c; --line: rgba(34,41,31,.13);
+  --accent: #9a4630;
+  --f-title: 'DM Serif Display', Georgia, serif; --f-ui: 'Inter', -apple-system, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #171c16; --surface: #20271f; --fg: #eef1e8; --dim: #a5b0a3; --line: rgba(238,241,232,.12); --accent: #e08a69; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #171c16; --surface: #20271f; --fg: #eef1e8; --dim: #a5b0a3; --line: rgba(238,241,232,.12); --accent: #e08a69; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; }
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { font-family: var(--f-title); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.08; }
+h2 { font-size: 28px; }
+h3 { font-size: 21px; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; }
+.intro p { color: var(--dim); }
+
+.home-row { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.home { width: 340px; max-width: 100%; border-radius: 36px; padding: 44px 22px 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 10px; box-shadow: 0 20px 40px -22px rgba(0,0,0,.5); }
+.home.dark { background: linear-gradient(160deg, #2d3a4a, #151b22 60%, #3a2a2a); }
+.home.light { background: linear-gradient(160deg, #f3e6d8, #d9e2ea 55%, #c9d6c2); }
+.app { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.app svg { width: 100%; max-width: 62px; aspect-ratio: 1; border-radius: 22.5%; display: block; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.app span { font-size: 11px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); white-space: nowrap; }
+.home.light .app span { color: #1d2530; text-shadow: none; }
+.cap { text-align: center; color: var(--dim); font-size: 13px; margin-top: 10px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card.pick { border: 2px solid var(--accent); }
+.sizes { display: flex; align-items: flex-end; gap: 14px; }
+.sizes svg { display: block; border-radius: 22.5%; box-shadow: 0 1px 3px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); }
+.sizes .xl { width: 112px; height: 112px; }
+.sizes .md { width: 56px; height: 56px; }
+.sizes .sm { width: 32px; height: 32px; border-radius: 7px; }
+.card h3 { display: flex; gap: 8px; align-items: baseline; }
+.card h3 .n { font-family: var(--f-ui); font-size: 13px; font-weight: 600; color: var(--accent); }
+.card p { color: var(--dim); font-size: 14px; }
+.tag { align-self: flex-start; font-size: 11.5px; font-weight: 600; color: var(--accent); }
+.reco { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.reco p { color: var(--dim); }
+.reco strong { color: var(--fg); }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">My Recipe Book · icône</span>
+    <h1>Huit icônes sur fond blanc</h1>
+    <p>Toutes reprennent les couleurs de l'app : terre cuite, sauge et rose argile. Elles sont montrées sur l'écran d'accueil d'un téléphone, avec un fond d'écran sombre puis clair, à côté d'icônes neutres pour juger de la lisibilité en petit.</p>
+  </header>
+
+  <section>
+    <div class="home-row">
+      <div><div class="home dark" id="home-dark"></div><p class="cap">Fond d'écran sombre</p></div>
+      <div><div class="home light" id="home-light"></div><p class="cap">Fond d'écran clair</p></div>
+    </div>
+  </section>
+
+  <section class="grid" id="cards"></section>
+
+  <section class="reco">
+    <span class="eyebrow">Mon avis</span>
+    <h2>Ce que je choisirais</h2>
+    <p><strong>Le verre doseur (5).</strong> C'est l'objet de ta cuisine sans balance, donc il raconte quelque chose de propre à ton app, et sa forme reste reconnaissable même toute petite. Juste derrière : <strong>l'assiette (1)</strong>, très lisible, ou <strong>le livre ouvert (3)</strong> pour l'idée de carnet.</p>
+    <p>Dis-moi laquelle tu veux, ou ce que tu changerais : couleur principale, feuille, trait plus épais…</p>
+  </section>
+</div>
+
+<script>
+const T = '#b5553a', T2 = '#cf7457', S = '#5f8459', S2 = '#cfdcc8', R = '#b9707b', I = '#22291f', P = '#e9eee5', F = '#f2c078', W = '#ffffff';
+const leaf = (x, y, rot, s = 1) => `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" d="M0 0 C6 -9 16 -9 20 0 C16 9 6 9 0 0 Z" fill="${S}"/><path transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" d="M2 0 H17" stroke="${W}" stroke-width="1.2" stroke-linecap="round"/>`;
+
+const ICONS = [
+  { name: 'L\'assiette', desc: 'Une assiette vue de dessus, son contenu gratiné et une feuille de basilic. Très lisible en petit.',
+    svg: `<circle cx="50" cy="50" r="35" fill="${P}"/><circle cx="50" cy="50" r="27" fill="${W}"/><circle cx="50" cy="50" r="20" fill="${T}"/><circle cx="43" cy="45" r="5" fill="${T2}"/><circle cx="55" cy="56" r="4" fill="${T2}"/><circle cx="56" cy="44" r="2.6" fill="${F}"/>${leaf(52, 38, -35, .75)}` },
+  { name: 'La cuillère en bois', desc: 'La cuillère qu\'on a tous dans le pot à ustensiles, avec une branche de sauge.',
+    svg: `<g transform="rotate(-40 50 50)"><rect x="46.5" y="44" width="7" height="44" rx="3.5" fill="${T}"/><ellipse cx="50" cy="30" rx="13" ry="17" fill="${T}"/><ellipse cx="50" cy="29" rx="8" ry="11" fill="${T2}"/></g>${leaf(22, 72, -30, .9)}${leaf(27, 64, -70, .7)}` },
+  { name: 'Le livre ouvert', desc: 'Un livre de recettes ouvert, avec son marque-page vert. L\'idée du carnet.',
+    svg: `<path d="M16 30 Q33 23 50 31 V77 Q33 69 16 75 Z" fill="${T}"/><path d="M84 30 Q67 23 50 31 V77 Q67 69 84 75 Z" fill="${T2}"/><path d="M24 40 Q33 36 43 40 M24 48 Q33 44 43 48 M24 56 Q33 52 43 56" stroke="${W}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/><path d="M60 29 h8 v46 l-4 -5 l-4 5 Z" fill="${S}"/>` },
+  { name: 'Le monogramme', desc: 'Un R en DM Serif Display, la police des titres de l\'app, avec une petite feuille.',
+    svg: `<text x="47" y="74" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="66" fill="${T}">R</text>${leaf(62, 26, -40, .85)}` },
+  { name: 'Le verre doseur', desc: 'Le verre doseur gradué, à moitié rempli de vert sauge. Le clin d\'œil à la cuisine sans balance.',
+    svg: `<path d="M34.5 58 H65 L62.6 79 Q62.2 82 59 82 H40 Q36.8 82 36.4 79 Z" fill="${S2}"/><path d="M30 24 H69 L64.5 80 Q64 85 59 85 H40 Q35 85 34.5 80 Z" fill="none" stroke="${T}" stroke-width="4.5" stroke-linejoin="round"/><path d="M30 24 L24 19" stroke="${T}" stroke-width="4.5" stroke-linecap="round"/><path d="M68 32 Q83 33 81 49 Q79 61 66 61" fill="none" stroke="${T}" stroke-width="4.5" stroke-linecap="round"/><path d="M45 36 H55 M48 45 H55 M45 54 H55 M48 63 H55 M45 72 H55" stroke="${T}" stroke-width="2.6" stroke-linecap="round"/>` },
+  { name: 'Le fouet', desc: 'Un fouet de pâtissier, manche vert. Simple et graphique.',
+    svg: `<path d="M50 62 C27 48 33 14 50 14 C67 14 73 48 50 62" fill="none" stroke="${T}" stroke-width="3.6"/><path d="M50 62 C37 48 40 16 50 16 C60 16 63 48 50 62" fill="none" stroke="${T}" stroke-width="3.6"/><path d="M50 62 V15" stroke="${T}" stroke-width="3.6"/><rect x="44.5" y="60" width="11" height="28" rx="5.5" fill="${S}"/>` },
+  { name: 'La toque', desc: 'La toque de chef en terre cuite, bandeau vert. Classique, un peu plus « restaurant ».',
+    svg: `<circle cx="34" cy="43" r="14" fill="${T}"/><circle cx="50" cy="34" r="17" fill="${T}"/><circle cx="66" cy="43" r="14" fill="${T}"/><rect x="31" y="42" width="38" height="26" fill="${T}"/><path d="M42 50 V64 M50 48 V64 M58 50 V64" stroke="${T2}" stroke-width="2.4" stroke-linecap="round"/><rect x="31" y="66" width="38" height="12" rx="2" fill="${S}"/>` },
+  { name: 'Le carnet et la fourchette', desc: 'Un carnet à spirale en terre cuite, une fourchette blanche sur la couverture.',
+    svg: `<rect x="29" y="16" width="48" height="68" rx="6" fill="${T}"/>${[24, 33, 42, 51, 60, 69, 78].map(y => `<rect x="23" y="${y - 2}" width="12" height="4" rx="2" fill="${I}"/>`).join('')}<rect x="47" y="28" width="3" height="16" rx="1.5" fill="${W}"/><rect x="52" y="28" width="3" height="16" rx="1.5" fill="${W}"/><rect x="57" y="28" width="3" height="16" rx="1.5" fill="${W}"/><path d="M47 42 H60 V46 Q60 51 55 51 H52 Q47 51 47 46 Z" fill="${W}"/><rect x="51.5" y="49" width="4" height="25" rx="2" fill="${W}"/>` },
+];
+
+const svg = (inner, cls = '') => `<svg class="${cls}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="100" height="100" fill="#ffffff"/>${inner}</svg>`;
+
+// Icônes neutres pour l'écran d'accueil
+const OTHERS = ['#4a90d9', '#34c759', '#ff9f0a', '#8e8e93', '#5856d6', '#ff375f', '#30b0c7', '#a2845e'];
+const other = (c, k) => `<div class="app"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${c}"/><circle cx="50" cy="50" r="${18 + (k % 3) * 4}" fill="rgba(255,255,255,.85)"/></svg><span>&nbsp;</span></div>`;
+const homeHtml = ICONS.map((ic, k) => `<div class="app">${svg(ic.svg)}<span>${k + 1}. Recipe Book</span></div>`)
+  .flatMap((h, k) => [h, other(OTHERS[k], k)]).join('');
+document.getElementById('home-dark').innerHTML = homeHtml;
+document.getElementById('home-light').innerHTML = homeHtml;
+
+document.getElementById('cards').innerHTML = ICONS.map((ic, k) => `<article class="card ${k === 4 ? 'pick' : ''}">
+  <div class="sizes">${svg(ic.svg, 'xl')}${svg(ic.svg, 'md')}${svg(ic.svg, 'sm')}</div>
+  <h3><span class="n">${k + 1}</span>${ic.name}</h3>
+  <p>${ic.desc}</p>
+  ${k === 4 ? '<span class="tag">Mon choix</span>' : ''}
+</article>`).join('');
+</script>
