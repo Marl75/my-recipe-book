@@ -21,7 +21,7 @@ fetch('../icon.svg').then(r => r.text()).then(async svg => {
     const c = document.createElement('canvas');
     c.width = c.height = size;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = svg.match(/<rect width="100" height="100" fill="([^"]+)"/)[1]; // couleur du fond de l'icône
     ctx.fillRect(0, 0, size, size);
     const s = size * scale, o = (size - s) / 2;
     ctx.drawImage(img, o, o, s, s);
