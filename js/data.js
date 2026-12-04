@@ -119,7 +119,41 @@ async function signUp(email, password, name) {
   await fb.db.collection('users').doc(cred.user.uid).set({ name: name || '' }, { merge: true });
 }
 async function resetPassword(email) { await fb.auth.sendPasswordResetEmail(email); }
-async function signOut() { await fb.auth.signOut(); }
+// Appareil partagé : à la déconnexion, on efface aussi la copie locale gardée pour le hors connexion
+async function signOut() {
+  await fb.auth.signOut();
+  await clearLocalCopy();
+  location.reload();
+}
+async function clearLocalCopy() {
+  try { await fb.db.terminate(); await fb.db.clearPersistence(); } catch (e) { console.warn('Copie locale non effacée :', e); }
+}
+
+// Suppression du compte : recettes, photos, carnet, fiche du compte, puis le compte lui-même.
+// Firebase exige une connexion récente : on redemande le mot de passe. Il faut être en ligne,
+// sinon les suppressions resteraient en attente sur l'appareil.
+async function deleteAccount(password) {
+  if (!navigator.onLine) { const e = new Error('offline'); e.code = 'network'; throw e; }
+  const user = fb.auth.currentUser;
+  await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, password));
+  if (Store.unsub) { Store.unsub(); Store.unsub = null; }
+  const book = bookRef();
+  for (const sub of ['photos', 'recipes']) await deleteAllDocs(book.collection(sub));
+  await book.delete();
+  await fb.db.collection('users').doc(user.uid).delete();
+  await user.delete();
+  await clearLocalCopy();
+  location.reload();
+}
+async function deleteAllDocs(col) {
+  for (;;) {
+    const qs = await col.limit(300).get({ source: 'server' });
+    if (qs.empty) return;
+    const batch = fb.db.batch();
+    qs.docs.forEach(d => batch.delete(d.ref));
+    await batch.commit();
+  }
+}
 
 // ----- Recettes -----
 function bookRef() { return fb.db.collection('books').doc(Store.book.id); }
