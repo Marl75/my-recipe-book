@@ -211,3 +211,11 @@ async function exportBackup() {
   }
   return { app: 'my-recipe-book', version: 1, exportedAt: new Date().toISOString(), recipes };
 }
+
+// Restauration d'une sauvegarde (lecture dans js/backup.js) : ajoute les recettes absentes, n'écrase rien.
+// Renvoie { added, skipped }.
+async function importBackup(data) {
+  const { toAdd, skipped } = readBackup(data, Store.recipes.map(r => r.id));
+  for (const { recipe, photos } of toAdd) await saveRecipe(recipe, photos);
+  return { added: toAdd.length, skipped };
+}

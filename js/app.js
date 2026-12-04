@@ -410,11 +410,14 @@ function renderEditor(view, id) {
     r.steps = $('#f-steps').value;
     r.notes = $('#f-notes').value;
   };
-  view.oninput = e => {
+  // Sur le formulaire, pas sur #view : l'écouteur disparaît avec lui (sinon la recherche de la bibliothèque plante)
+  $('#editor', view).oninput = e => {
     sync();
     if (e.target.id === 'f-temp') { const n = thermostat(r.temp); $('#th-hint').textContent = n ? t('thermostat', { n }) : ''; }
   };
-  const rerender = () => { sync(); keepScroll(() => renderEditor(view, id)); };
+  // Un tag tapé mais pas encore validé est gardé quand le formulaire se redessine ou s'enregistre
+  const takePendingTag = () => { const el = $('#f-tag'); if (el && el.value.trim()) { addTag(el.value); el.value = ''; } };
+  const rerender = () => { sync(); takePendingTag(); keepScroll(() => renderEditor(view, id)); };
   $$('[data-fcat]', view).forEach(b => b.onclick = () => { r.category = b.dataset.fcat; rerender(); });
   $$('[data-rate]', view).forEach(b => b.onclick = () => { r.rating = Number(b.dataset.rate) === r.rating ? 0 : Number(b.dataset.rate); rerender(); });
   $$('[data-rmtag]', view).forEach(b => b.onclick = () => { r.tags = r.tags.filter(x => x !== b.dataset.rmtag); rerender(); });
@@ -422,7 +425,6 @@ function renderEditor(view, id) {
   const tagIn = $('#f-tag', view);
   const commitTag = () => { if (tagIn.value.trim()) { addTag(tagIn.value); rerender(); $('#f-tag').focus(); } };
   tagIn.onkeydown = e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); commitTag(); } };
-  tagIn.onblur = () => { if (tagIn.value.trim()) commitTag(); };
   function addTag(v) {
     const tg = v.replace(/^#/, '').replace(/,/g, '').trim().toLowerCase();
     if (tg && !r.tags.includes(tg) && r.tags.length < 15) r.tags.push(tg);
@@ -441,7 +443,7 @@ function renderEditor(view, id) {
   };
   drawPhotos();
   $('#paste-open', view).onclick = () => openPasteSheet(found => {
-    sync();
+    sync(); takePendingTag();
     ['title', 'category', 'servings', 'prepMin', 'cookMin', 'temp', 'ingredients', 'steps', 'notes'].forEach(k => {
       if (found[k] != null && found[k] !== '') r[k] = found[k];
     });
@@ -468,7 +470,7 @@ function renderEditor(view, id) {
 
   $('#editor', view).onsubmit = async e => {
     e.preventDefault();
-    sync();
+    sync(); takePendingTag();
     const errBox = $('#ed-error');
     if (!r.title.trim()) { errBox.textContent = t('needTitle'); errBox.hidden = false; $('#f-title').focus(); return; }
     const num = v => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
@@ -533,6 +535,7 @@ function openMenu() {
   if (!Store.readOnly) lines.push(shareBlock());
   lines.push(`<button type="button" class="menu-item" id="m-install">${icon('phone')}<span>${t('install')}</span></button>`);
   if (Store.mode === 'account') lines.push(`<button type="button" class="menu-item" id="m-export">${icon('download')}<span>${t('export')}</span></button>`);
+  if (Store.mode === 'account') lines.push(`<label class="menu-item" id="m-import">${icon('upload')}<span>${t('importBackup')}</span><input type="file" accept="application/json,.json" hidden></label>`);
   lines.push(`<button type="button" class="menu-item" id="m-lang">${icon('globe')}<span>${t('otherLang')}</span></button>`);
   if (Store.mode === 'account') lines.push(`<button type="button" class="menu-item" id="m-out">${icon('out')}<span>${t('signOut')}</span></button>`);
   if (Store.readOnly) lines.push(`<a class="menu-item" href="./">${icon('book')}<span>${t('ownBook')}</span></a>`);
@@ -551,6 +554,21 @@ function openMenu() {
     a.download = `my-recipe-book-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  const imp = $('#m-import input', sheet);
+  if (imp) imp.onchange = async () => {
+    const file = imp.files[0];
+    if (!file) return;
+    let data;
+    try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
+    try {
+      const { added } = await importBackup(data);
+      closeSheet();
+      toast(added ? t('importDone', { n: added }) : t('importNone'));
+    } catch (e) {
+      console.error(e);
+      toast(e.message === 'not a backup' ? t('importBad') : t('saveFailed'), true);
+    }
   };
 }
 
@@ -637,6 +655,7 @@ const ICONS = {
   camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  upload: '<path d="M12 15V4M7 9l5-5 5 5M5 20h14"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.5 3 13.5 0 17M12 3.5c-3 3.5-3 13.5 0 17"/>',
   out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
   paste: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
