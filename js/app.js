@@ -70,7 +70,7 @@ function renderAuth(view) {
         <button class="btn primary wide" type="submit">${reg ? t('createAccount') : t('login')}</button>
         ${reg ? '' : `<button class="btn ghost wide" type="button" id="auth-reset">${t('forgot')}</button>`}
       </form>
-      <div class="auth-foot"><a href="?demo">${t('tryDemo')}</a><button type="button" class="link" id="auth-lang">${t('otherLang')}</button></div>
+      <div class="auth-foot"><a href="?demo">${t('tryDemo')}</a><a href="privacy-policy.html">${t('privacy')}</a><button type="button" class="link" id="auth-lang">${t('otherLang')}</button></div>
     </div></div>`;
   $$('[data-tab]', view).forEach(b => b.onclick = () => { authTab = b.dataset.tab; render(); });
   $('#auth-lang', view).onclick = toggleLang;
@@ -538,6 +538,8 @@ function openMenu() {
   if (Store.mode === 'account') lines.push(`<label class="menu-item" id="m-import">${icon('upload')}<span>${t('importBackup')}</span><input type="file" accept="application/json,.json" hidden></label>`);
   lines.push(`<button type="button" class="menu-item" id="m-lang">${icon('globe')}<span>${t('otherLang')}</span></button>`);
   if (Store.mode === 'account') lines.push(`<button type="button" class="menu-item" id="m-out">${icon('out')}<span>${t('signOut')}</span></button>`);
+  if (Store.mode === 'account') lines.push(`<a class="menu-item" href="privacy-policy.html">${icon('book')}<span>${t('privacy')}</span></a>`);
+  if (Store.mode === 'account') lines.push(`<button type="button" class="menu-item" id="m-delete">${icon('trash')}<span>${t('deleteAccount')}</span></button>`);
   if (Store.readOnly) lines.push(`<a class="menu-item" href="./">${icon('book')}<span>${t('ownBook')}</span></a>`);
   const sheet = openSheet(`<h2>${t('menu')}</h2>${lines.join('')}`);
   bindShare(sheet);
@@ -545,6 +547,8 @@ function openMenu() {
   $('#m-install', sheet).onclick = () => { closeSheet(); installHelp(); };
   const out = $('#m-out', sheet);
   if (out) out.onclick = () => { closeSheet(); signOut(); };
+  const del = $('#m-delete', sheet);
+  if (del) del.onclick = openDeleteAccount;
   const exp = $('#m-export', sheet);
   if (exp) exp.onclick = async () => {
     const data = await exportBackup();
@@ -568,6 +572,28 @@ function openMenu() {
     } catch (e) {
       console.error(e);
       toast(e.message === 'not a backup' ? t('importBad') : t('saveFailed'), true);
+    }
+  };
+}
+
+function openDeleteAccount() {
+  const s = openSheet(`<h2>${t('deleteAccount')}</h2>
+    <p class="sheet-text">${t('deleteBody', { n: Store.recipes.length })}</p>
+    <form id="del-form" class="form">
+      <p class="form-error" id="del-error" hidden></p>
+      <label class="field"><span>${t('password')}</span><input id="del-pw" type="password" required autocomplete="current-password"></label>
+      <button class="btn danger wide" type="submit">${t('deleteConfirm')}</button>
+      <button class="btn ghost wide" type="button" data-close>${t('cancel')}</button>
+    </form>`);
+  $('#del-pw', s).focus();
+  $('#del-form', s).onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('.btn.danger', s), box = $('#del-error', s);
+    btn.disabled = true; box.hidden = true;
+    try { await deleteAccount($('#del-pw', s).value); }
+    catch (err) {
+      console.error(err);
+      box.textContent = authError(err); box.hidden = false; btn.disabled = false;
     }
   };
 }
